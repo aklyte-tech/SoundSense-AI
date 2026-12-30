@@ -66,7 +66,7 @@ SoundSense-AI/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/ansarkp100/SoundSense-AI.git
+After Peyment
 cd SoundSense-AI
 ```
 
@@ -194,14 +194,4 @@ The model helps identify sound events and provides prediction results with confi
 - Additional language support.
 - Enhanced AI-powered audio insights.
 - Improved mobile application experience.
-
-## Developer
-
-**K ANSAR**
-
-- GitHub: https://github.com/ansarkp100
-- Portfolio: https://ansarkp10.github.io/
-
----
-
 **SoundSense-AI – Making Sound Intelligence Smarter.**
