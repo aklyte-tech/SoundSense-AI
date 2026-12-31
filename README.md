@@ -1,4 +1,4 @@
-# SoundSense 2.0 — Final Project
+# SoundSense AI
 
 SoundSense is the existing Flutter + Django AI-powered sound analysis application, upgraded in six phases. This delivery keeps the original project structure and features and includes the Phase 1–5 improvements.
 
