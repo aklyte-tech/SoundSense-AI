@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | SoundSense AI</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #070a1c;
+            --card: #151b3d;
+            --input: #0b0f25;
+            --purple: #a72ddf;
+            --purple-light: #c43ae8;
+            --blue: #5548e8;
+            --white: #f7f7ff;
+            --text: #e8e8f4;
+            --text-2: #b7b8d0;
+            --text-3: #8588a8;
+            --border: #30375c;
+            --border-light: #3b426a;
+            --red: #ef4444;
+            --green: #22c55e;
+        }
+
+        html {
+            min-height: 100%;
+            background: var(--bg);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(
+                    circle at 10% 15%,
+                    rgba(167, 45, 223, .20),
+                    transparent 31%
+                ),
+                radial-gradient(
+                    circle at 88% 82%,
+                    rgba(79, 70, 229, .18),
+                    transparent 34%
+                ),
+                linear-gradient(
+                    135deg,
+                    #130b2b 0%,
+                    #090b21 46%,
+                    #070a1c 100%
+                );
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 48px 20px 30px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* BRAND */
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            margin-bottom: 13px;
+        }
+
+        .brand-logo-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #a72ddf, #5548e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 10px 30px rgba(167, 45, 223, .28);
+            margin-bottom: 13px;
+        }
+
+        .brand-logo-name {
+            font-size: 25px;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -.5px;
+        }
+
+        .brand-logo-ai {
+            color: var(--purple-light);
+            margin-left: 3px;
+        }
+
+        .sound-wave {
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 9px;
+        }
+
+        .sound-wave span {
+            width: 3px;
+            border-radius: 10px;
+            background: linear-gradient(
+                180deg,
+                var(--purple-light),
+                var(--blue)
+            );
+            animation: sound 1s infinite ease-in-out;
+        }
+
+        .sound-wave span:nth-child(1) { height: 8px; }
+        .sound-wave span:nth-child(2) { height: 15px; animation-delay: .1s; }
+        .sound-wave span:nth-child(3) { height: 22px; animation-delay: .2s; }
+        .sound-wave span:nth-child(4) { height: 12px; animation-delay: .3s; }
+        .sound-wave span:nth-child(5) { height: 19px; animation-delay: .4s; }
+        .sound-wave span:nth-child(6) { height: 10px; animation-delay: .5s; }
+        .sound-wave span:nth-child(7) { height: 16px; animation-delay: .6s; }
+
+        @keyframes sound {
+            0%, 100% {
+                transform: scaleY(.6);
+                opacity: .45;
+            }
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .brand p {
+            margin-top: 3px;
+            color: var(--text-3);
+            font-size: 12px;
+        }
+
+        /* CARD */
+
+        .register-card {
+            width: 100%;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(21, 27, 61, .97),
+                    rgba(13, 18, 45, .98)
+                );
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 38px 36px 32px;
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, .45),
+                0 0 60px rgba(79, 70, 229, .07);
+            backdrop-filter: blur(20px);
+        }
+
+        .register-card h2 {
+            font-size: 25px;
+            line-height: 1.2;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .register-description {
+            color: var(--text-2);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 27px;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: rgba(239, 68, 68, .10);
+            border: 1px solid rgba(239, 68, 68, .25);
+            color: #f87171;
+            padding: 11px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #c9cae0;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 51px;
+            padding: 0 15px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--input);
+            color: var(--white);
+            font-size: 13px;
+            outline: none;
+            transition: .25s;
+        }
+
+        .form-group input::placeholder {
+            color: #676b88;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(167, 45, 223, .11);
+            background: #0d1230;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #11162f;
+            color: white;
+        }
+
+        .validation-error {
+            display: block;
+            margin-top: 6px;
+            color: #f87171;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .input-error {
+            border-color: var(--red) !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, .10) !important;
+        }
+
+        .input-success {
+            border-color: rgba(34, 197, 94, .65) !important;
+        }
+
+        /* DATE */
+
+        .date-wrapper {
+            position: relative;
+        }
+
+        .date-input {
+            cursor: pointer;
+            padding-right: 48px !important;
+        }
+
+        .calendar-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--purple-light);
+            pointer-events: none;
+            font-size: 15px;
+        }
+
+        /* CALENDAR */
+
+        .calendar {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            background: #11162f;
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            padding: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .65);
+            z-index: 1000;
+        }
+
+        .calendar.active {
+            display: block;
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .calendar-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .calendar-month {
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .calendar-year {
+            color: var(--purple-light);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .calendar-controls,
+        .year-controls {
+            display: flex;
+        }
+
+        .calendar-controls {
+            gap: 5px;
+        }
+
+        .year-controls {
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .calendar-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #151b3d;
+            color: var(--text-2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .calendar-btn:hover {
+            background: #202750;
+            border-color: var(--purple);
+            color: var(--purple-light);
+        }
+
+        .year-btn {
+            width: 24px;
+            height: 17px;
+            border: none;
+            border-radius: 4px;
+            background: #151b3d;
+            color: var(--purple-light);
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .year-btn:hover {
+            background: #252d5a;
+            color: white;
+        }
+
+        .calendar-week,
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-week {
+            margin-bottom: 5px;
+        }
+
+        .weekday {
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #68708d;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .day {
+            height: 32px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c9cbe0;
+            font-size: 11px;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .day:hover {
+            background: #242b55;
+            color: white;
+        }
+
+        .day.other-month {
+            color: #414863;
+            cursor: default;
+        }
+
+        .day.other-month:hover {
+            background: transparent;
+        }
+
+        .day.today {
+            border: 1px solid var(--purple);
+            color: var(--purple-light);
+        }
+
+        .day.selected {
+            background: linear-gradient(
+                135deg,
+                var(--purple),
+                var(--blue)
+            );
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(167, 45, 223, .25);
+        }
+
+        .calendar-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #252c4a;
+        }
+
+        .calendar-footer button {
+            border: none;
+            background: transparent;
+            color: var(--purple-light);
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .calendar-footer button:hover {
+            color: white;
+        }
+
+        /* PASSWORD */
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 70px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #707592;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .show-password:hover {
+            color: var(--purple-light);
+        }
+
+        .password-hint {
+            margin-top: 7px;
+            color: #666b85;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        /* TERMS */
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 5px 0 22px;
+            color: #777b96;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .terms input {
+            margin-top: 2px;
+            width: 14px;
+            height: 14px;
+            accent-color: var(--purple);
+            flex-shrink: 0;
+        }
+
+        .terms a,
+        .login-text a {
+            color: var(--purple-light);
+        }
+
+        .terms a:hover,
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* BUTTON */
+
+        .register-button {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(
+                135deg,
+                #c02de0,
+                #5548e8
+            );
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .25s;
+            box-shadow: 0 8px 25px rgba(100, 70, 230, .15);
+        }
+
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(167, 45, 223, .25);
+        }
+
+        .register-button:active {
+            transform: translateY(0);
+        }
+
+        /* DIVIDER */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #565b76;
+            font-size: 10px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #282e4b;
+        }
+
+        /* LOGIN */
+
+        .login-text {
+            text-align: center;
+            color: #8588a2;
+            font-size: 12px;
+        }
+
+        .login-text a {
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 18px;
+            color: #50556e;
+            font-size: 10px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 25px 14px;
+            }
+
+            .register-card {
+                padding: 28px 21px;
+            }
+
+            .brand-logo-name {
+                font-size: 22px;
+            }
+
+            .brand-logo-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+
+            .register-card h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <a href="#" class="brand-logo">
+
+            <div class="brand-logo-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+
+            <span class="brand-logo-name">
+                SoundSense<span class="brand-logo-ai">AI</span>
+            </span>
+
+        </a>
+
+        <div class="sound-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <p>Intelligent Environmental Sound Detection</p>
+
+    </div>
+
+
+    <!-- REGISTER CARD -->
+
+    <div class="register-card">
+
+        <h2>Create Account</h2>
+
+        <p class="register-description">
+            Create your SoundSense AI account to access
+            intelligent sound detection and alerts.
+        </p>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <!-- FORM -->
+
+        <form method="POST" id="registerForm" novalidate>
+
+            {% csrf_token %}
+
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+                <label for="username">Full Name</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                >
+
+                <span
+                    class="validation-error"
+                    id="username-error">
+                </span>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+
+                <span
+                    class="validation-error"
+                    id="email-error">
+                </span>
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    maxlength="10"
+                    autocomplete="tel"
+                    required
+                >
+
+                <span
+                    class="validation-error"
+                    id="phone-error">
+                </span>
+
+            </div>
+
+
+            <!-- DATE OF BIRTH -->
+
+            <div class="form-group">
+
+                <label for="dob-display">Date of Birth</label>
+
+                <div class="date-wrapper">
+
+                    <input
+                        type="text"
+                        id="dob-display"
+                        class="date-input"
+                        placeholder="DD-MM-YYYY"
+                        readonly
+                        autocomplete="off"
+                        required
+                    >
+
+                    <input
+                        type="hidden"
+                        id="dob"
+                        name="dob"
+                    >
+
+                    <div class="calendar-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+
+
+                    <!-- CALENDAR -->
+
+                    <div class="calendar" id="calendar">
+
+                        <div class="calendar-header">
+
+                            <div class="calendar-title">
+
+                                <button
+                                    type="button"
+                                    class="calendar-btn"
+                                    id="previous-month">
+                                    ‹
+                                </button>
+
+                                <span
+                                    class="calendar-month"
+                                    id="calendar-month">
+                                </span>
+
+                                <span
+                                    class="calendar-year"
+                                    id="calendar-year">
+                                </span>
+
+                                <div class="year-controls">
+
+                                    <button
+                                        type="button"
+                                        class="year-btn"
+                                        id="year-up">
+                                        ▲
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="year-btn"
+                                        id="year-down">
+                                        ▼
+                                    </button>
+
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="calendar-btn"
+                                    id="next-month">
+                                    ›
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="calendar-week">
+                            <div class="weekday">Sun</div>
+                            <div class="weekday">Mon</div>
+                            <div class="weekday">Tue</div>
+                            <div class="weekday">Wed</div>
+                            <div class="weekday">Thu</div>
+                            <div class="weekday">Fri</div>
+                            <div class="weekday">Sat</div>
+                        </div>
+
+
+                        <div
+                            class="calendar-days"
+                            id="calendar-days">
+                        </div>
+
+
+                        <div class="calendar-footer">
+
+                            <button
+                                type="button"
+                                id="clear-date">
+                                Clear
+                            </button>
+
+                            <button
+                                type="button"
+                                id="today-date">
+                                Today
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span
+                    class="validation-error"
+                    id="dob-error">
+                </span>
+
+            </div>
+
+
+            <!-- GENDER -->
+
+            <div class="form-group">
+
+                <label for="gender">Gender</label>
+
+                <select
+                    id="gender"
+                    name="gender"
+                    required>
+
+                    <option
+                        value=""
+                        selected
+                        disabled>
+                        Select Gender
+                    </option>
+
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+
+                    <option value="prefer_not_to_say">
+                        Prefer not to say
+                    </option>
+
+                </select>
+
+                <span
+                    class="validation-error"
+                    id="gender-error">
+                </span>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword('password', this)">
+                        SHOW
+                    </button>
+
+                </div>
+
+                <div class="password-hint">
+                    Use at least 8 characters, including uppercase,
+                    lowercase, number and special character.
+                </div>
+
+                <span
+                    class="validation-error"
+                    id="password-error">
+                </span>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="confirm_password">
+                    Confirm Password
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword('confirm_password', this)">
+                        SHOW
+                    </button>
+
+                </div>
+
+                <span
+                    class="validation-error"
+                    id="confirm_password-error">
+                </span>
+
+            </div>
+
+
+            <!-- TERMS -->
+
+            <label class="terms">
+
+                <input
+                    type="checkbox"
+                    name="terms"
+                    id="terms"
+                    required
+                >
+
+                <span>
+                    I agree to the
+                    <a href="#">Terms & Conditions</a>
+                    and
+                    <a href="#">Privacy Policy</a>.
+                </span>
+
+            </label>
+
+            <span
+                class="validation-error"
+                id="terms-error">
+            </span>
+
+
+            <!-- REGISTER BUTTON -->
+
+            <button
+                type="submit"
+                class="register-button">
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+
+        <!-- DIVIDER -->
+
+        <div class="divider">
+            OR
+        </div>
+
+
+        <!-- LOGIN -->
+
+        <p class="login-text">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Sign In
+            </a>
+
+        </p>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        © 2026 SoundSense AI · Intelligent Sound Recognition
+    </div>
+
+</div>
+
+
+<script>
+
+    /* PASSWORD SHOW / HIDE */
+
+    function togglePassword(id, button) {
+
+        const password = document.getElementById(id);
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "HIDE";
+        } else {
+            password.type = "password";
+            button.textContent = "SHOW";
+        }
+    }
+
+
+    /* CALENDAR */
+
+    const dateDisplay = document.getElementById("dob-display");
+    const dateInput = document.getElementById("dob");
+    const calendar = document.getElementById("calendar");
+    const calendarMonth = document.getElementById("calendar-month");
+    const calendarYear = document.getElementById("calendar-year");
+    const calendarDays = document.getElementById("calendar-days");
+
+    const previousMonth =
+        document.getElementById("previous-month");
+
+    const nextMonth =
+        document.getElementById("next-month");
+
+    const yearUp =
+        document.getElementById("year-up");
+
+    const yearDown =
+        document.getElementById("year-down");
+
+    const clearDate =
+        document.getElementById("clear-date");
+
+    const todayDate =
+        document.getElementById("today-date");
+
+
+    const monthNames = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+    ];
+
+
+    const today = new Date();
+
+    let currentMonth = today.getMonth();
+    let currentYear = today.getFullYear();
+    let selectedDate = null;
+
+
+    dateDisplay.addEventListener("click", function () {
+
+        calendar.classList.toggle("active");
+        renderCalendar();
+
+    });
+
+
+    function renderCalendar() {
+
+        calendarMonth.textContent =
+            monthNames[currentMonth];
+
+        calendarYear.textContent =
+            currentYear;
+
+        calendarDays.innerHTML = "";
+
+
+        const firstDay =
+            new Date(
+                currentYear,
+                currentMonth,
+                1
+            ).getDay();
+
+
+        const daysInMonth =
+            new Date(
+                currentYear,
+                currentMonth + 1,
+                0
+            ).getDate();
+
+
+        const daysInPreviousMonth =
+            new Date(
+                currentYear,
+                currentMonth,
+                0
+            ).getDate();
+
+
+        /* PREVIOUS MONTH */
+
+        for (let i = firstDay - 1; i >= 0; i--) {
+
+            const day = document.createElement("div");
+
+            day.className = "day other-month";
+
+            day.textContent =
+                daysInPreviousMonth - i;
+
+            calendarDays.appendChild(day);
+        }
+
+
+        /* CURRENT MONTH */
+
+        for (
+            let dayNumber = 1;
+            dayNumber <= daysInMonth;
+            dayNumber++
+        ) {
+
+            const day = document.createElement("div");
+
+            day.className = "day";
+
+            day.textContent = dayNumber;
+
+
+            const date = new Date(
+                currentYear,
+                currentMonth,
+                dayNumber
+            );
+
+
+            if (
+                date.getFullYear() === today.getFullYear() &&
+                date.getMonth() === today.getMonth() &&
+                date.getDate() === today.getDate()
+            ) {
+                day.classList.add("today");
+            }
+
+
+            if (
+                selectedDate &&
+                date.getFullYear() === selectedDate.getFullYear() &&
+                date.getMonth() === selectedDate.getMonth() &&
+                date.getDate() === selectedDate.getDate()
+            ) {
+                day.classList.add("selected");
+            }
+
+
+            if (date > today) {
+
+                day.style.opacity = ".3";
+                day.style.cursor = "not-allowed";
+
+            } else {
+
+                day.addEventListener("click", function () {
+                    selectDate(date);
+                });
+
+            }
+
+            calendarDays.appendChild(day);
+        }
+
+
+        /* NEXT MONTH DAYS */
+
+        const totalDays =
+            firstDay + daysInMonth;
+
+        const remainingDays =
+            (7 - (totalDays % 7)) % 7;
+
+
+        for (let i = 1; i <= remainingDays; i++) {
+
+            const day = document.createElement("div");
+
+            day.className = "day other-month";
+
+            day.textContent = i;
+
+            calendarDays.appendChild(day);
+        }
+    }
+
+
+    function selectDate(date) {
+
+        selectedDate = new Date(date);
+
+        const day =
+            String(date.getDate()).padStart(2, "0");
+
+        const month =
+            String(date.getMonth() + 1).padStart(2, "0");
+
+        const year =
+            date.getFullYear();
+
+
+        dateDisplay.value =
+            `${day}-${month}-${year}`;
+
+        dateInput.value =
+            `${year}-${month}-${day}`;
+
+        calendar.classList.remove("active");
+
+        renderCalendar();
+
+        clearError(
+            dateDisplay,
+            "dob-error"
+        );
+    }
+
+
+    previousMonth.addEventListener("click", function () {
+
+        currentMonth--;
+
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+
+        renderCalendar();
+    });
+
+
+    nextMonth.addEventListener("click", function () {
+
+        currentMonth++;
+
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+
+
+        if (
+            currentYear > today.getFullYear() ||
+            (
+                currentYear === today.getFullYear() &&
+                currentMonth > today.getMonth()
+            )
+        ) {
+            currentMonth = today.getMonth();
+            currentYear = today.getFullYear();
+        }
+
+        renderCalendar();
+    });
+
+
+    yearUp.addEventListener("click", function () {
+
+        if (currentYear < today.getFullYear()) {
+            currentYear++;
+        }
+
+        if (
+            currentYear === today.getFullYear() &&
+            currentMonth > today.getMonth()
+        ) {
+            currentMonth = today.getMonth();
+        }
+
+        renderCalendar();
+    });
+
+
+    yearDown.addEventListener("click", function () {
+
+        currentYear--;
+
+        renderCalendar();
+    });
+
+
+    clearDate.addEventListener("click", function () {
+
+        selectedDate = null;
+
+        dateDisplay.value = "";
+        dateInput.value = "";
+
+        calendar.classList.remove("active");
+
+        clearError(
+            dateDisplay,
+            "dob-error"
+        );
+
+        renderCalendar();
+    });
+
+
+    todayDate.addEventListener("click", function () {
+        selectDate(today);
+    });
+
+
+    document.addEventListener("click", function (event) {
+
+        const wrapper =
+            document.querySelector(".date-wrapper");
+
+        if (!wrapper.contains(event.target)) {
+            calendar.classList.remove("active");
+        }
+
+    });
+
+
+    /* VALIDATION */
+
+    function showError(input, errorId, message) {
+
+        input.classList.add("input-error");
+        input.classList.remove("input-success");
+
+        document.getElementById(errorId).textContent =
+            message;
+    }
+
+
+    function clearError(input, errorId) {
+
+        input.classList.remove("input-error");
+
+        if (input.value.trim() !== "") {
+            input.classList.add("input-success");
+        }
+
+        document.getElementById(errorId).textContent = "";
+    }
+
+
+    function validateName() {
+
+        const input =
+            document.getElementById("username");
+
+        const value =
+            input.value.trim();
+
+
+        if (value === "") {
+
+            showError(
+                input,
+                "username-error",
+                "Full name is required."
+            );
+
+            return false;
+        }
+
+
+        if (value.length < 2) {
+
+            showError(
+                input,
+                "username-error",
+                "Full name must contain at least 2 characters."
+            );
+
+            return false;
+        }
+
+
+        if (value.length > 100) {
+
+            showError(
+                input,
+                "username-error",
+                "Full name is too long."
+            );
+
+            return false;
+        }
+
+
+        if (!/^[A-Za-zÀ-ÿ]+(?:[ '-][A-Za-zÀ-ÿ]+)*$/.test(value)) {
+
+            showError(
+                input,
+                "username-error",
+                "Please enter a valid name using letters only."
+            );
+
+            return false;
+        }
+
+
+        clearError(input, "username-error");
+
+        return true;
+    }
+
+
+    function validateEmail() {
+
+        const input =
+            document.getElementById("email");
+
+        const value =
+            input.value.trim();
+
+
+        if (value === "") {
+
+            showError(
+                input,
+                "email-error",
+                "Email address is required."
+            );
+
+            return false;
+        }
+
+
+        const emailPattern =
+            /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+
+        if (
+            value.length > 254 ||
+            !emailPattern.test(value) ||
+            value.includes("..")
+        ) {
+
+            showError(
+                input,
+                "email-error",
+                "Please enter a valid email address."
+            );
+
+            return false;
+        }
+
+
+        clearError(input, "email-error");
+
+        return true;
+    }
+
+
+    function validatePhone() {
+
+        const input =
+            document.getElementById("phone");
+
+        const value =
+            input.value.trim();
+
+
+        if (value === "") {
+
+            showError(
+                input,
+                "phone-error",
+                "Phone number is required."
+            );
+
+            return false;
+        }
+
+
+        if (!/^[6-9][0-9]{9}$/.test(value)) {
+
+            showError(
+                input,
+                "phone-error",
+                "Enter a valid 10-digit Indian mobile number."
+            );
+
+            return false;
+        }
+
+
+        clearError(input, "phone-error");
+
+        return true;
+    }
+
+
+    function validateDOB() {
+
+        const input =
+            document.getElementById("dob-display");
+
+        const value =
+            document.getElementById("dob").value;
+
+
+        if (value === "") {
+
+            showError(
+                input,
+                "dob-error",
+                "Date of birth is required."
+            );
+
+            return false;
+        }
+
+
+        const birthDate =
+            new Date(value + "T00:00:00");
+
+
+        if (
+            isNaN(birthDate.getTime()) ||
+            birthDate > today
+        ) {
+
+            showError(
+                input,
+                "dob-error",
+                "Please select a valid date of birth."
+            );
+
+            return false;
+        }
+
+
+        let age =
+            today.getFullYear() -
+            birthDate.getFullYear();
+
+
+        const monthDifference =
+            today.getMonth() -
+            birthDate.getMonth();
+
+
+        if (
+            monthDifference < 0 ||
+            (
+                monthDifference === 0 &&
+                today.getDate() < birthDate.getDate()
+            )
+        ) {
+            age--;
+        }
+
+
+        if (age < 13) {
+
+            showError(
+                input,
+                "dob-error",
+                "You must be at least 13 years old."
+            );
+
+            return false;
+        }
+
+
+        if (age > 120) {
+
+            showError(
+                input,
+                "dob-error",
+                "Please enter a valid date of birth."
+            );
+
+            return false;
+        }
+
+
+        clearError(input, "dob-error");
+
+        return true;
+    }
+
+
+    function validateGender() {
+
+        const input =
+            document.getElementById("gender");
+
+
+        if (input.value === "") {
+
+            showError(
+                input,
+                "gender-error",
+                "Please select your gender."
+            );
+
+            return false;
+        }
+
+
+        clearError(input, "gender-error");
+
+        return true;
+    }
+
+
+    function validatePassword() {
+
+        const input =
+            document.getElementById("password");
+
+        const value =
+            input.value;
+
+
+        if (value === "") {
+
+            showError(
+                input,
+                "password-error",
+                "Password is required."
+            );
+
+            return false;
+        }
+
+
+        if (value.length < 8) {
+
+            showError(
+                input,
+                "password-error",
+                "Password must contain at least 8 characters."
+            );
+
+            return false;
+        }
+
+
+        if (!/[A-Z]/.test(value)) {
+
+            showError(
+                input,
+                "password-error",
+                "Password must contain at least one uppercase letter."
+            );
+
+            return false;
+        }
+
+
+        if (!/[a-z]/.test(value)) {
+
+            showError(
+                input,
+                "password-error",
+                "Password must contain at least one lowercase letter."
+            );
+
+            return false;
+        }
+
+
+        if (!/[0-9]/.test(value)) {
+
+            showError(
+                input,
+                "password-error",
+                "Password must contain at least one number."
+            );
+
+            return false;
+        }
+
+
+        if (!/[!@#$%^&*(),.?":{}|<>_\-+=/\\[\];'`~]/.test(value)) {
+
+            showError(
+                input,
+                "password-error",
+                "Password must contain at least one special character."
+            );
+
+            return false;
+        }
+
+
+        clearError(input, "password-error");
+
+        return true;
+    }
+
+
+    function validateConfirmPassword() {
+
+        const input =
+            document.getElementById("confirm_password");
+
+        const password =
+            document.getElementById("password").value;
+
+        const confirmPassword =
+            input.value;
+
+
+        if (confirmPassword === "") {
+
+            showError(
+                input,
+                "confirm_password-error",
+                "Please confirm your password."
+            );
+
+            return false;
+        }
+
+
+        if (confirmPassword !== password) {
+
+            showError(
+                input,
+                "confirm_password-error",
+                "Passwords do not match."
+            );
+
+            return false;
+        }
+
+
+        clearError(
+            input,
+            "confirm_password-error"
+        );
+
+        return true;
+    }
+
+
+    function validateTerms() {
+
+        const input =
+            document.getElementById("terms");
+
+        const error =
+            document.getElementById("terms-error");
+
+
+        if (!input.checked) {
+
+            error.textContent =
+                "You must agree to the Terms & Conditions and Privacy Policy.";
+
+            return false;
+        }
+
+
+        error.textContent = "";
+
+        return true;
+    }
+
+
+    /* FORM SUBMIT */
+
+    const registerForm =
+        document.getElementById("registerForm");
+
+
+    registerForm.addEventListener(
+        "submit",
+        function(event) {
+
+            const valid =
+                validateName() &&
+                validateEmail() &&
+                validatePhone() &&
+                validateDOB() &&
+                validateGender() &&
+                validatePassword() &&
+                validateConfirmPassword() &&
+                validateTerms();
+
+
+            if (!valid) {
+
+                event.preventDefault();
+
+                const firstError =
+                    document.querySelector(".input-error");
+
+                if (firstError) {
+                    firstError.focus();
+                }
+                else if (!document.getElementById("terms").checked) {
+                    document.getElementById("terms").focus();
+                }
+            }
+
+        }
+    );
+
+
+    /* LIVE VALIDATION */
+
+    document
+        .getElementById("username")
+        .addEventListener("input", validateName);
+
+
+    document
+        .getElementById("email")
+        .addEventListener("input", validateEmail);
+
+
+    document
+        .getElementById("phone")
+        .addEventListener("input", function() {
+
+            this.value =
+                this.value.replace(/\D/g, "");
+
+            validatePhone();
+
+        });
+
+
+    document
+        .getElementById("gender")
+        .addEventListener("change", validateGender);
+
+
+    document
+        .getElementById("password")
+        .addEventListener("input", function() {
+
+            validatePassword();
+
+            if (
+                document.getElementById("confirm_password").value !== ""
+            ) {
+                validateConfirmPassword();
+            }
+
+        });
+
+
+    document
+        .getElementById("confirm_password")
+        .addEventListener(
+            "input",
+            validateConfirmPassword
+        );
+
+
+    document
+        .getElementById("terms")
+        .addEventListener(
+            "change",
+            validateTerms
+        );
+
+
+    renderCalendar();
+
+</script>
+
+</body>
+</html>

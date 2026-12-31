@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SoundSense | User Management</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #08070b;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 250px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #120d19,
+                    #09080c
+                );
+
+            border-right: 1px solid #29222f;
+
+            padding: 25px 15px;
+        }
+
+        .brand {
+            padding: 5px 15px 35px;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .brand h1 span {
+            color: #a96cff;
+        }
+
+        .brand p {
+            color: #6e6778;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-top: 6px;
+        }
+
+        .menu-title {
+            color: #5e5868;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            padding: 15px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 13px 15px;
+            margin-bottom: 5px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            color: #9e97a8;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #19131f;
+            color: white;
+        }
+
+        .nav-link.active {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(157, 92, 255, 0.25),
+                    rgba(79, 73, 175, 0.12)
+                );
+
+            border: 1px solid
+                rgba(157, 92, 255, 0.25);
+
+            color: #d1afff;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 40px;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #706979;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .online {
+            padding: 10px 14px;
+
+            background: #100d15;
+
+            border: 1px solid #29232f;
+
+            border-radius: 9px;
+
+            color: #6fe099;
+
+            font-size: 10px;
+        }
+
+        /* ================= SUMMARY ================= */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    #151019,
+                    #0d0a11
+                );
+
+            border: 1px solid #29222f;
+
+            border-radius: 15px;
+
+            padding: 21px;
+        }
+
+        .summary-label {
+            color: #756e7f;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .summary-number {
+            font-size: 27px;
+            font-weight: 600;
+
+            margin-top: 13px;
+        }
+
+        .summary-description {
+            color: #5d5665;
+            font-size: 10px;
+
+            margin-top: 5px;
+        }
+
+        /* ================= USER CARD ================= */
+
+        .user-card {
+
+            background: #100d15;
+
+            border: 1px solid #29232f;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            overflow: hidden;
+        }
+
+        /* ================= USER HEADER ================= */
+
+        .user-header {
+
+            padding: 20px 23px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-bottom: 1px solid #25202b;
+        }
+
+        .user-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+        .avatar {
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #9658f5,
+                    #526fff
+                );
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+        }
+
+        .user-name {
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .user-email {
+
+            color: #686171;
+
+            font-size: 10px;
+
+            margin-top: 4px;
+        }
+
+        .user-id {
+
+            color: #a46bff;
+
+            font-size: 10px;
+        }
+
+        /* ================= USER DETAILS ================= */
+
+        .details {
+
+            display: flex;
+
+            gap: 25px;
+
+            padding: 15px 23px;
+
+            border-bottom: 1px solid #211c27;
+        }
+
+        .detail {
+
+            color: #777080;
+
+            font-size: 10px;
+        }
+
+        .detail strong {
+
+            color: #aaa3b1;
+
+            display: block;
+
+            margin-top: 5px;
+        }
+
+        /* ================= UPLOAD SECTION ================= */
+
+        .uploads {
+
+            padding: 20px 23px;
+        }
+
+        .uploads-title {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+        .uploads-title h3 {
+
+            font-size: 13px;
+        }
+
+        .upload-count {
+
+            color: #a56aff;
+
+            font-size: 10px;
+        }
+
+        /* ================= AUDIO ITEM ================= */
+
+        .audio-item {
+
+            background: #0b090e;
+
+            border: 1px solid #26212d;
+
+            border-radius: 11px;
+
+            padding: 15px;
+
+            margin-bottom: 10px;
+
+            display: grid;
+
+            grid-template-columns:
+                2fr
+                1fr
+                1fr
+                1.5fr;
+
+            gap: 15px;
+
+            align-items: center;
+        }
+
+        .audio-item:hover {
+
+            border-color: #49335c;
+        }
+
+        .audio-name {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .audio-icon {
+
+            width: 34px;
+            height: 34px;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(150, 86, 240, 0.12);
+
+            color: #b17aff;
+        }
+
+        .audio-file {
+
+            color: #d0c9d5;
+
+            font-size: 11px;
+
+            word-break: break-word;
+        }
+
+        .audio-date {
+
+            color: #716a79;
+
+            font-size: 9px;
+        }
+
+        .audio-duration {
+
+            color: #aaa3b1;
+
+            font-size: 10px;
+        }
+
+        /* ================= PREDICTIONS ================= */
+
+        .predictions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 5px;
+        }
+
+        .prediction {
+
+            background:
+                rgba(156, 92, 255, 0.10);
+
+            border:
+                1px solid
+                rgba(156, 92, 255, 0.20);
+
+            color: #c19aff;
+
+            padding: 5px 8px;
+
+            border-radius: 6px;
+
+            font-size: 8px;
+        }
+
+        /* ================= NO UPLOAD ================= */
+
+        .no-upload {
+
+            padding: 25px;
+
+            text-align: center;
+
+            border: 1px dashed #2a2431;
+
+            border-radius: 10px;
+
+            color: #5f5868;
+
+            font-size: 10px;
+        }
+
+        /* ================= DELETE ================= */
+
+        .delete-button {
+
+            display: inline-block;
+
+            padding: 7px 12px;
+
+            border-radius: 7px;
+
+            border: 1px solid #442a32;
+
+            background: #120b0f;
+
+            color: #d97878;
+
+            text-decoration: none;
+
+            font-size: 9px;
+
+        }
+
+        .delete-button:hover {
+
+            background: #261116;
+
+            border-color: #a03d4c;
+
+            color: #ff9292;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 60px;
+
+            color: #625b69;
+        }
+
+        .empty h3 {
+
+            color: #aaa3b1;
+
+            margin-bottom: 6px;
+        }
+
+        .empty p {
+
+            font-size: 10px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+
+            text-align: center;
+
+            color: #45404d;
+
+            font-size: 9px;
+
+            padding: 25px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1000px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+
+                margin-left: 210px;
+            }
+
+            .summary-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .audio-item {
+
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+
+                display: none;
+            }
+
+            .main {
+
+                margin-left: 0;
+
+                padding: 20px;
+            }
+
+            .header {
+
+                align-items: flex-start;
+            }
+
+            .online {
+
+                display: none;
+            }
+
+            .details {
+
+                flex-wrap: wrap;
+            }
+
+            .audio-item {
+
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+        <h1>
+            SOUND<span>SENSE</span>
+        </h1>
+
+        <p>
+            ADMIN PORTAL
+        </p>
+
+    </div>
+
+
+    <div class="menu-title">
+        OVERVIEW
+    </div>
+
+
+    <a href="{% url 'admin_dashboard' %}"
+       class="nav-link">
+
+        <span class="nav-icon">
+            ⌂
+        </span>
+
+        Dashboard
+
+    </a>
+
+
+    <div class="menu-title">
+        MANAGEMENT
+    </div>
+
+
+    <a href="{% url 'userlist' %}"
+       class="nav-link active">
+
+        <span class="nav-icon">
+            ♙
+        </span>
+
+        User Management
+
+    </a>
+
+
+    <a href="#sound-analysis"
+       class="nav-link">
+
+        <span class="nav-icon">
+            ◉
+        </span>
+
+        Sound Analysis
+
+    </a>
+
+
+    <a href="#sound-history"
+       class="nav-link">
+
+        <span class="nav-icon">
+            ◷
+        </span>
+
+        Sound History
+
+    </a>
+
+
+    <div class="menu-title">
+        AI & MONITORING
+    </div>
+
+
+    <a href="#ai-detection"
+       class="nav-link">
+
+        <span class="nav-icon">
+            ✦
+        </span>
+
+        AI Detection
+
+    </a>
+
+
+    <a href="#analytics"
+       class="nav-link">
+
+        <span class="nav-icon">
+            ▥
+        </span>
+
+        Analytics
+
+    </a>
+
+
+    <div class="menu-title">
+        SYSTEM
+    </div>
+
+
+    <a href="#settings"
+       class="nav-link">
+
+        <span class="nav-icon">
+            ⚙
+        </span>
+
+        Settings
+
+    </a>
+
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div>
+
+            <h2>
+                User Management
+            </h2>
+
+            <p>
+                Monitor registered users and their uploaded sound analyses.
+            </p>
+
+        </div>
+
+
+        <div class="online">
+
+            ● System Online
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SUMMARY
+    ================================================= -->
+
+    <div class="summary-grid">
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                REGISTERED USERS
+            </div>
+
+            <div class="summary-number">
+                {{ user|length }}
+            </div>
+
+            <div class="summary-description">
+                Total SoundSense accounts
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                AUDIO MONITORING
+            </div>
+
+            <div class="summary-number">
+                Active
+            </div>
+
+            <div class="summary-description">
+                User uploads are being recorded
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                AI ANALYSIS
+            </div>
+
+            <div class="summary-number">
+                YAMNet
+            </div>
+
+            <div class="summary-description">
+                AI sound classification system
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         USERS
+    ================================================= -->
+
+    {% for u in user %}
+
+
+    <section class="user-card">
+
+
+        <!-- USER HEADER -->
+
+        <div class="user-header">
+
+
+            <div class="user-info">
+
+
+                <div class="avatar">
+
+                    {{ u.name|default:"U"|slice:":1"|upper }}
+
+                </div>
+
+
+                <div>
+
+                    <div class="user-name">
+
+                        {{ u.name|default:"Unknown User" }}
+
+                    </div>
+
+
+                    <div class="user-email">
+
+                        {{ u.email|default:"No email" }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="user-id">
+
+                USER #{{ u.id }}
+
+            </div>
+
+
+        </div>
+
+
+        <!-- USER DETAILS -->
+
+        <div class="details">
+
+
+            <div class="detail">
+
+                Phone
+
+                <strong>
+
+                    {{ u.phone_number|default:"Not provided" }}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                Date of Birth
+
+                <strong>
+
+                    {% if u.dob %}
+
+                        {{ u.dob|date:"d M Y" }}
+
+                    {% else %}
+
+                        Not provided
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                Gender
+
+                <strong>
+
+                    {{ u.gender|default:"Not provided" }}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                Account
+
+                <strong style="color:#67d996;">
+
+                    Active
+
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- UPLOADED AUDIO -->
+
+        <div class="uploads">
+
+
+            <div class="uploads-title">
+
+                <h3>
+                    Uploaded Audio & AI Analysis
+                </h3>
+
+
+                <span class="upload-count">
+
+                    {{ u.sound_analyses.count }} upload{{ u.sound_analyses.count|pluralize }}
+
+                </span>
+
+            </div>
+
+
+            {% for analysis in u.sound_analyses.all %}
+
+
+            <div class="audio-item">
+
+
+                <!-- FILE -->
+
+                <div class="audio-name">
+
+
+                    <div class="audio-icon">
+
+                        ♪
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="audio-file">
+
+                            {{ analysis.audio_file.name }}
+
+                        </div>
+
+                        <div class="audio-date">
+
+                            Uploaded
+                            {{ analysis.uploaded_at|date:"d M Y, h:i A" }}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- DURATION -->
+
+                <div class="audio-duration">
+
+                    <strong>
+                        Duration
+                    </strong>
+
+                    <br>
+
+                    {% if analysis.duration %}
+
+                        {{ analysis.duration|floatformat:2 }} sec
+
+                    {% else %}
+
+                        Not available
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- SAMPLE RATE -->
+
+                <div class="audio-duration">
+
+                    <strong>
+                        Sample Rate
+                    </strong>
+
+                    <br>
+
+                    {% if analysis.sample_rate %}
+
+                        {{ analysis.sample_rate }} Hz
+
+                    {% else %}
+
+                        Not available
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PREDICTIONS -->
+
+                <div class="predictions">
+
+
+                    {% if analysis.predictions %}
+
+
+                        {% for prediction in analysis.predictions|slice:":3" %}
+
+                            <span class="prediction">
+
+                                {{ prediction.sound }}
+
+                                {{ prediction.confidence }}%
+
+                            </span>
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+                        <span class="prediction">
+
+                            No prediction
+
+                        </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </div>
+
+
+            {% empty %}
+
+
+            <div class="no-upload">
+
+                This user has not uploaded any audio yet.
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- DELETE -->
+
+        <div style="
+            padding: 0 23px 20px;
+            text-align: right;
+        ">
+
+            <a
+                href="{% url 'deleteuser' u.id %}"
+                class="delete-button"
+
+                onclick="
+                    return confirm(
+                        'Are you sure you want to delete this user and their data?'
+                    );
+                "
+            >
+
+                Delete User
+
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+    {% empty %}
+
+
+    <div class="user-card">
+
+        <div class="empty">
+
+            <h3>
+                No Users Registered
+            </h3>
+
+            <p>
+                Registered users and their audio uploads will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% endfor %}
+
+
+    <div class="footer">
+
+        SoundSense Admin Portal
+        ·
+        AI-Powered Environmental Sound Awareness System
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

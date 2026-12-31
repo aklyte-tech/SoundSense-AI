@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Voice & Text Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #080808;
+
+            color: white;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 900px;
+        }
+
+        h1 {
+
+            text-align: center;
+
+            margin-bottom: 10px;
+
+            font-size: 34px;
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #aaa;
+
+            margin-bottom: 35px;
+        }
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .card {
+
+            background: #151515;
+
+            border: 1px solid #2b2b2b;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.4);
+        }
+
+        .card h2 {
+
+            margin-bottom: 10px;
+        }
+
+        .card p {
+
+            color: #aaa;
+
+            margin-bottom: 25px;
+
+            line-height: 1.5;
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7b2cff,
+                    #4c6fff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+
+            opacity: 0.9;
+        }
+
+        button:disabled {
+
+            opacity: 0.5;
+
+            cursor: not-allowed;
+        }
+
+        textarea {
+
+            width: 100%;
+
+            height: 140px;
+
+            resize: vertical;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            border: 1px solid #333;
+
+            background: #0d0d0d;
+
+            color: white;
+
+            font-size: 15px;
+
+            margin-bottom: 15px;
+
+            outline: none;
+        }
+
+        textarea:focus {
+
+            border-color: #7b2cff;
+        }
+
+        .status {
+
+            margin-top: 20px;
+
+            padding: 12px;
+
+            background: #101010;
+
+            border-radius: 10px;
+
+            color: #bbb;
+
+            min-height: 45px;
+
+            line-height: 1.5;
+        }
+
+        .result {
+
+            margin-top: 15px;
+
+            padding: 15px;
+
+            background: #0d0d0d;
+
+            border-radius: 10px;
+
+            border: 1px solid #292929;
+
+            display: none;
+
+            white-space: pre-wrap;
+
+            line-height: 1.5;
+        }
+
+        audio {
+
+            width: 100%;
+
+            margin-top: 15px;
+
+            display: none;
+        }
+
+        .recording {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dc2626,
+                    #991b1b
+                );
+        }
+
+        @media (max-width: 700px) {
+
+            .cards {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>Voice & Text Assistant</h1>
+
+    <p class="subtitle">
+        Convert your voice into text or text into speech
+    </p>
+
+
+    <div class="cards">
+
+
+        <!-- ================================================= -->
+        <!-- VOICE TO TEXT -->
+        <!-- ================================================= -->
+
+        <div class="card">
+
+            <h2>🎤 Voice to Text</h2>
+
+            <p>
+                Record your voice for 10 seconds and
+                convert it into text using AI.
+            </p>
+
+            <button
+                id="recordButton"
+                onclick="startRecording()">
+
+                Start Recording
+
+            </button>
+
+            <div
+                id="voiceStatus"
+                class="status">
+
+                Ready to record.
+
+            </div>
+
+            <div
+                id="transcriptionResult"
+                class="result">
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- TEXT TO VOICE -->
+        <!-- ================================================= -->
+
+        <div class="card">
+
+            <h2>🔊 Text to Voice</h2>
+
+            <p>
+                Enter text and convert it into
+                natural speech using AI.
+            </p>
+
+            <textarea
+                id="textInput"
+                placeholder="Enter text to convert into speech...">
+            </textarea>
+
+            <button
+                id="speechButton"
+                onclick="convertTextToVoice()">
+
+                Generate Voice
+
+            </button>
+
+            <div
+                id="textStatus"
+                class="status">
+
+                Ready.
+
+            </div>
+
+            <audio
+                id="audioPlayer"
+                controls>
+            </audio>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // ========================================================
+    // CSRF TOKEN
+    // ========================================================
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+        if (document.cookie &&
+            document.cookie !== '') {
+
+            const cookies =
+                document.cookie.split(';');
+
+            for (
+                let cookie of cookies
+            ) {
+
+                cookie = cookie.trim();
+
+                if (
+                    cookie.substring(
+                        0,
+                        name.length + 1
+                    ) ===
+                    (name + '=')
+                ) {
+
+                    cookieValue =
+                        decodeURIComponent(
+                            cookie.substring(
+                                name.length + 1
+                            )
+                        );
+
+                    break;
+                }
+            }
+        }
+
+        return cookieValue;
+    }
+
+
+    const csrftoken =
+        getCookie('csrftoken');
+
+
+    // ========================================================
+    // VOICE TO TEXT
+    // ========================================================
+
+    let mediaRecorder;
+
+    let audioChunks = [];
+
+
+    async function startRecording() {
+
+        const button =
+            document.getElementById(
+                "recordButton"
+            );
+
+        const status =
+            document.getElementById(
+                "voiceStatus"
+            );
+
+        const result =
+            document.getElementById(
+                "transcriptionResult"
+            );
+
+
+        try {
+
+            // ------------------------------------------------
+            // Request microphone permission
+            // ------------------------------------------------
+
+            const stream =
+                await navigator.mediaDevices
+                    .getUserMedia({
+                        audio: true
+                    });
+
+
+            // ------------------------------------------------
+            // Create MediaRecorder
+            // ------------------------------------------------
+
+            mediaRecorder =
+                new MediaRecorder(
+                    stream
+                );
+
+
+            audioChunks = [];
+
+
+            mediaRecorder.ondataavailable =
+                function(event) {
+
+                    if (event.data.size > 0) {
+
+                        audioChunks.push(
+                            event.data
+                        );
+
+                    }
+
+                };
+
+
+            mediaRecorder.onstop =
+                async function() {
+
+                    // Stop microphone
+
+                    stream
+                        .getTracks()
+                        .forEach(
+                            track =>
+                                track.stop()
+                        );
+
+
+                    status.innerText =
+                        "Uploading audio and converting to text...";
+
+
+                    // ------------------------------------------------
+                    // Create WebM audio blob
+                    // ------------------------------------------------
+
+                    const audioBlob =
+                        new Blob(
+                            audioChunks,
+                            {
+                                type:
+                                    "audio/webm"
+                            }
+                        );
+
+
+                    // ------------------------------------------------
+                    // Create FormData
+                    // ------------------------------------------------
+
+                    const formData =
+                        new FormData();
+
+                    formData.append(
+                        "audio",
+                        audioBlob,
+                        "my_voice.webm"
+                    );
+
+
+                    try {
+
+                        // ------------------------------------------------
+                        // Send audio to Django
+                        // ------------------------------------------------
+
+                        const response =
+                            await fetch(
+                                "{% url 'voice_to_text' %}",
+                                {
+
+                                    method: "POST",
+
+                                    headers: {
+
+                                        "X-CSRFToken":
+                                            csrftoken
+
+                                    },
+
+                                    body: formData
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (data.success) {
+
+                            status.innerText =
+                                "Transcription completed!";
+
+
+                            result.style.display =
+                                "block";
+
+
+                            result.innerText =
+                                data.text;
+
+
+                        } else {
+
+                            status.innerText =
+                                "Error: " +
+                                data.message;
+
+                        }
+
+
+                    } catch (error) {
+
+                        status.innerText =
+                            "Error connecting to server: " +
+                            error.message;
+
+                    }
+
+
+                    button.disabled = false;
+
+                    button.classList.remove(
+                        "recording"
+                    );
+
+                    button.innerText =
+                        "Start Recording";
+
+                };
+
+
+            // ------------------------------------------------
+            // Start recording
+            // ------------------------------------------------
+
+            mediaRecorder.start();
+
+
+            button.disabled = true;
+
+            button.classList.add(
+                "recording"
+            );
+
+            button.innerText =
+                "Recording...";
+
+
+            status.innerText =
+                "Recording your voice for 10 seconds...";
+
+
+            // ------------------------------------------------
+            // Same 10 second duration as Colab
+            // ------------------------------------------------
+
+            setTimeout(
+                function() {
+
+                    if (
+                        mediaRecorder &&
+                        mediaRecorder.state ===
+                        "recording"
+                    ) {
+
+                        mediaRecorder.stop();
+
+                    }
+
+                },
+                10000
+            );
+
+
+        } catch (error) {
+
+            status.innerText =
+                "Microphone error: " +
+                error.message;
+
+            button.disabled = false;
+
+        }
+
+    }
+
+
+    // ========================================================
+    // TEXT TO VOICE
+    // ========================================================
+
+    async function convertTextToVoice() {
+
+        const textInput =
+            document.getElementById(
+                "textInput"
+            );
+
+        const button =
+            document.getElementById(
+                "speechButton"
+            );
+
+        const status =
+            document.getElementById(
+                "textStatus"
+            );
+
+        const audioPlayer =
+            document.getElementById(
+                "audioPlayer"
+            );
+
+
+        const text =
+            textInput.value.trim();
+
+
+        // ----------------------------------------------------
+        // Validate text
+        // ----------------------------------------------------
+
+        if (!text) {
+
+            status.innerText =
+                "Please enter some text!";
+
+            return;
+
+        }
+
+
+        button.disabled = true;
+
+        status.innerText =
+            "Generating speech...";
+
+
+        // ----------------------------------------------------
+        // Create form data
+        // ----------------------------------------------------
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "text",
+            text
+        );
+
+
+        try {
+
+            // ------------------------------------------------
+            // Send text to Django
+            // ------------------------------------------------
+
+            const response =
+                await fetch(
+                    "{% url 'text_to_voice' %}",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "X-CSRFToken":
+                                csrftoken
+
+                        },
+
+                        body: formData
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (data.success) {
+
+                status.innerText =
+                    "Speech generation completed!";
+
+
+                // ------------------------------------------------
+                // Display generated audio
+                // ------------------------------------------------
+
+                audioPlayer.src =
+                    data.audio_url;
+
+                audioPlayer.style.display =
+                    "block";
+
+
+                // ------------------------------------------------
+                // Automatically play generated voice
+                // ------------------------------------------------
+
+                audioPlayer.play()
+                    .catch(
+                        function() {
+                            // Browser may block
+                            // automatic playback.
+                        }
+                    );
+
+
+            } else {
+
+                status.innerText =
+                    "Error: " +
+                    data.message;
+
+            }
+
+
+        } catch (error) {
+
+            status.innerText =
+                "Error connecting to server: " +
+                error.message;
+
+        }
+
+
+        button.disabled = false;
+
+    }
+
+</script>
+
+</body>
+
+</html>
+

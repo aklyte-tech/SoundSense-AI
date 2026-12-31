@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundSense | Voice Recordings</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #070a1c;
+            --text: #e9eaf2;
+            --muted: #8f96b2;
+            --purple: #a72ddf;
+            --purple-light: #c43ae8;
+            --blue: #5548e8;
+            --red: #ff5b6e;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 80% 0%, rgba(167, 45, 223, 0.10), transparent 28%),
+                radial-gradient(circle at 20% 100%, rgba(85, 72, 232, 0.07), transparent 30%),
+                var(--bg);
+        }
+
+        .main {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 38px 30px;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            margin-bottom: 8px;
+            color: #d9a0ef;
+            font-size: 10px;
+            font-weight: 650;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: clamp(26px, 4vw, 32px);
+            letter-spacing: -0.7px;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .summary-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            padding: 18px 21px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(17, 23, 53, 0.95), rgba(13, 18, 48, 0.95));
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .summary-number {
+            margin-top: 5px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .summary-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(167, 45, 223, 0.13);
+            color: var(--purple-light);
+            font-size: 19px;
+        }
+
+        .section-heading {
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 4px;
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .user-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .user-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(17, 21, 47, 0.96), rgba(13, 18, 48, 0.96));
+        }
+
+        .user-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 17px 20px;
+            background: rgba(255, 255, 255, 0.018);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .user-icon {
+            display: grid;
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(167, 45, 223, 0.2);
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(167, 45, 223, 0.22), rgba(85, 72, 232, 0.2));
+            font-size: 17px;
+        }
+
+        .user-label,
+        .meta-label {
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .user-email {
+            overflow-wrap: anywhere;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .record-count {
+            flex: 0 0 auto;
+            padding: 7px 10px;
+            border: 1px solid rgba(167, 45, 223, 0.2);
+            border-radius: 20px;
+            background: rgba(167, 45, 223, 0.08);
+            color: #d9a0ef;
+            font-size: 10px;
+        }
+
+        .record-list {
+            padding: 0 20px 15px;
+        }
+
+        .record-item {
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .record-title {
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .record-date {
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .audio-box,
+        .detection-box {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .audio-box audio {
+            display: block;
+            width: 100%;
+            height: 35px;
+        }
+
+        .metadata {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .metadata strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .detection-box {
+            margin-top: 12px;
+        }
+
+        .detection-name {
+            color: var(--purple-light);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .prediction-list {
+            display: grid;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .prediction {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.035);
+            font-size: 10px;
+        }
+
+        .prediction-score {
+            color: var(--purple-light);
+            white-space: nowrap;
+        }
+
+        .delete-form {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+
+        .delete-button {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 91, 110, 0.28);
+            border-radius: 8px;
+            background: rgba(255, 91, 110, 0.08);
+            color: var(--red);
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .delete-button:hover {
+            background: rgba(255, 91, 110, 0.16);
+        }
+
+        .empty {
+            padding: 60px 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(13, 18, 48, 0.82);
+            text-align: center;
+        }
+
+        .empty h2 {
+            margin-bottom: 7px;
+            font-size: 17px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 24px 14px;
+            }
+
+            .user-header {
+                align-items: flex-start;
+            }
+
+            .record-list {
+                padding-right: 14px;
+                padding-left: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main">
+        <header class="page-header">
+            <div class="eyebrow">SoundSense Admin</div>
+            <h1>Voice Recordings</h1>
+            <p class="page-description">
+                Review users’ recordings and sound detection results.
+            </p>
+        </header>
+
+        <section class="summary-card" aria-label="Recording count">
+            <div>
+                <div class="summary-label">Total voice recordings</div>
+                <div class="summary-number">{{ voicerecordrecord|length }}</div>
+            </div>
+            <div class="summary-icon" aria-hidden="true">🎙️</div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Recordings by user</h2>
+                <p>Each user’s recordings are grouped in one card.</p>
+            </div>
+
+            {% if voicerecordrecord %}
+                {% regroup voicerecordrecord by user.email as user_groups %}
+
+                <div class="user-list">
+                    {% for group in user_groups %}
+                        <article class="user-card">
+                            <header class="user-header">
+                                <div class="user-info">
+                                    <div class="user-icon" aria-hidden="true">👤</div>
+                                    <div>
+                                        <div class="user-label">User email</div>
+                                        <div class="user-email">
+                                            {{ group.grouper|default:"User email unavailable" }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="record-count">
+                                    {{ group.list|length }}
+                                    recording{{ group.list|length|pluralize }}
+                                </div>
+                            </header>
+
+                            <div class="record-list">
+                                {% for item in group.list %}
+                                    <article class="record-item">
+                                        <div class="record-title">
+                                            Voice Recording #{{ item.id }}
+                                            {% if item.detected_sound %}
+                                                · {{ item.detected_sound }}
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="record-date">
+                                            Created {{ item.created_at|date:"d M Y, h:i A" }}
+                                        </div>
+
+                                        {% if item.audio_file %}
+                                            <div class="audio-box">
+                                                <div class="meta-label">Recorded audio</div>
+                                                <audio controls preload="none">
+                                                    <source src="{{ item.audio_file.url }}">
+                                                    Your browser does not support audio playback.
+                                                </audio>
+                                            </div>
+                                        {% endif %}
+
+                                        <div class="metadata">
+                                            <span>
+                                                Duration:
+                                                <strong>
+                                                    {% if item.duration != None %}
+                                                        {{ item.duration|floatformat:2 }} sec
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </strong>
+                                            </span>
+
+                                            <span>
+                                                Sample rate:
+                                                <strong>
+                                                    {% if item.sample_rate %}
+                                                        {{ item.sample_rate }} Hz
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </strong>
+                                            </span>
+
+                                            <span>
+                                                Confidence:
+                                                <strong>
+                                                    {% if item.confidence != None %}
+                                                        {{ item.confidence|floatformat:2 }}%
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </strong>
+                                            </span>
+                                        </div>
+
+                                        <div class="detection-box">
+                                            <div class="meta-label">Detected sound</div>
+                                            <div class="detection-name">
+                                                {{ item.detected_sound|default:"No sound detected" }}
+                                            </div>
+
+                                            {% if item.classification_results %}
+                                                <div class="prediction-list">
+                                                    {% for prediction in item.classification_results %}
+                                                        <div class="prediction">
+                                                            <span>
+                                                                {{ prediction.Sound|default:"Unknown sound" }}
+                                                            </span>
+                                                            <span class="prediction-score">
+                                                                {{ prediction.Confidence|default:"0"|floatformat:2 }}%
+                                                            </span>
+                                                        </div>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'admin_delete_Voicerecord' item.id %}"
+                                            class="delete-form"
+                                        >
+                                            {% csrf_token %}
+                                            <button type="submit" class="delete-button">
+                                                Delete recording
+                                            </button>
+                                        </form>
+                                    </article>
+                                {% endfor %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">
+                    <h2>No voice recordings</h2>
+                    <p>User recordings will appear here.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll(".delete-form").forEach((form) => {
+            form.addEventListener("submit", (event) => {
+                if (!confirm("Delete this voice recording?")) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

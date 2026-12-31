@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Voice Analysis</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #ccc;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+        }
+
+        #startBtn {
+            background: #198754;
+        }
+
+        #stopBtn {
+            background: #dc3545;
+        }
+
+        #sendBtn {
+            background: #0d6efd;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        audio {
+            margin: 20px;
+            width: 100%;
+        }
+
+        #result {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #e9ecef;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Live Voice Recognition & Analysis</h2>
+
+    <p>Record your voice and send it for analysis.</p>
+
+    <button id="startBtn" onclick="startRecording()">
+        Start Recording
+    </button>
+
+    <button id="stopBtn" onclick="stopRecording()" disabled>
+        Stop Recording
+    </button>
+
+    <p id="status">Ready to record</p>
+
+    <audio id="audioPlayback" controls></audio>
+
+    <br>
+
+    <button id="sendBtn" onclick="sendRecording()" disabled>
+        Send & Analyze
+    </button>
+
+    <p id="loading"></p>
+
+    <div id="result"></div>
+
+</div>
+
+
+<script>
+
+let mediaRecorder;
+let audioChunks = [];
+let recordedBlob = null;
+
+
+async function startRecording() {
+
+    try {
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        let options = {};
+
+        if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+            options.mimeType = 'audio/webm;codecs=opus';
+        }
+
+        mediaRecorder = new MediaRecorder(stream, options);
+
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = function(event) {
+
+            if (event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+
+        };
+
+        mediaRecorder.onstop = function() {
+
+            recordedBlob = new Blob(
+                audioChunks,
+                { type: mediaRecorder.mimeType }
+            );
+
+            const audioURL = URL.createObjectURL(recordedBlob);
+
+            document.getElementById('audioPlayback').src = audioURL;
+
+            document.getElementById('sendBtn').disabled = false;
+
+            document.getElementById('status').innerText =
+                'Recording completed. Ready to send.';
+
+            stream.getTracks().forEach(track => track.stop());
+
+        };
+
+        mediaRecorder.start();
+
+        document.getElementById('startBtn').disabled = true;
+
+        document.getElementById('stopBtn').disabled = false;
+
+        document.getElementById('sendBtn').disabled = true;
+
+        document.getElementById('status').innerText =
+            'Recording...';
+
+    }
+
+    catch(error) {
+
+        alert('Microphone access failed: ' + error.message);
+
+    }
+
+}
+
+
+function stopRecording() {
+
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+
+        mediaRecorder.stop();
+
+        document.getElementById('startBtn').disabled = false;
+
+        document.getElementById('stopBtn').disabled = true;
+
+    }
+
+}
+
+
+async function sendRecording() {
+
+    if (!recordedBlob) {
+        alert('Please record your voice first.');
+        return;
+    }
+
+    const formData = new FormData();
+
+    const extension = recordedBlob.type.includes('mp4')
+        ? 'm4a'
+        : 'webm';
+
+    formData.append(
+        'audio',
+        recordedBlob,
+        'recording.' + extension
+    );
+
+    document.getElementById('loading').innerText =
+        'Analyzing audio... Please wait.';
+
+    document.getElementById('sendBtn').disabled = true;
+
+    document.getElementById('result').innerHTML = '';
+
+    try {
+
+        const response = await fetch(
+            "{% url 'analyze_voice' %}",
+            {
+                method: 'POST',
+
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Analysis failed');
+        }
+
+        if (!data.success) {
+            throw new Error(data.error || 'Analysis failed');
+        }
+
+        showResult(data);
+
+        document.getElementById('loading').innerText =
+            'Analysis completed successfully!';
+
+    }
+
+    catch(error) {
+
+        document.getElementById('loading').innerText =
+            error.message;
+
+    }
+
+    finally {
+
+        document.getElementById('sendBtn').disabled = false;
+
+    }
+
+}
+
+
+function showResult(data) {
+
+    let html = `
+
+        <h3>Voice Analysis Result</h3>
+
+        <p><b>Detected Sound:</b> ${escapeHTML(data.detected_sound)}</p>
+
+        <p><b>Confidence:</b> ${data.confidence}%</p>
+
+        <p><b>Duration:</b> ${data.duration} seconds</p>
+
+        <p><b>Sample Rate:</b> ${data.sample_rate} Hz</p>
+
+        <h3>Recorded Voice</h3>
+
+        <audio controls src="${data.audio_url}"></audio>
+
+        <h3>Top 10 Sound Classifications</h3>
+
+        <table>
+
+            <tr>
+                <th>Sound</th>
+                <th>Confidence (%)</th>
+            </tr>
+
+    `;
+
+    data.results.forEach(item => {
+
+        html += `
+
+            <tr>
+                <td>${escapeHTML(item.Sound)}</td>
+                <td>${item.Confidence}%</td>
+            </tr>
+
+        `;
+
+    });
+
+    html += '</table>';
+
+    document.getElementById('result').innerHTML = html;
+
+}
+
+
+function getCookie(name) {
+
+    let cookieValue = null;
+
+    if (document.cookie) {
+
+        document.cookie.split(';').forEach(cookie => {
+
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + '=')) {
+
+                cookieValue = decodeURIComponent(
+                    cookie.substring(name.length + 1)
+                );
+
+            }
+
+        });
+
+    }
+
+    return cookieValue;
+
+}
+
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, function(char) {
+
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

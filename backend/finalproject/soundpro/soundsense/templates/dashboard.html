@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundSense | Dashboard</title>
+
+    <style>
+        /* =========================================================
+           SOUNDSENSE AI — PROFESSIONAL DASHBOARD
+           Same visual language as Login / Register / Landing
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #070a1c;
+            --bg-2: #090d24;
+            --bg-3: #0d1230;
+
+            --sidebar: rgba(8, 11, 29, 0.96);
+
+            --card: rgba(15, 19, 43, 0.78);
+            --card-2: rgba(19, 24, 53, 0.82);
+
+            --purple: #a72ddf;
+            --purple-light: #c43ae8;
+
+            --blue: #5548e8;
+            --blue-light: #6c63f5;
+
+            --text: #f8f7ff;
+            --muted: #a8a8c0;
+            --subtle: #737792;
+
+            --border: rgba(130, 115, 210, 0.18);
+            --border-hover: rgba(167, 45, 223, 0.45);
+
+            --safe: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #4f8cff;
+
+            --purple-soft: rgba(167, 45, 223, 0.12);
+            --blue-soft: rgba(85, 72, 232, 0.12);
+
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
+            --glow: 0 0 35px rgba(167, 45, 223, 0.15);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background:
+                radial-gradient(circle at 20% 10%, rgba(85, 72, 232, 0.10), transparent 30%),
+                radial-gradient(circle at 85% 25%, rgba(167, 45, 223, 0.09), transparent 28%),
+                linear-gradient(135deg, var(--bg), var(--bg-2) 50%, #080b20);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button, a { -webkit-tap-highlight-color: transparent; }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0; bottom: 0;
+            width: 255px;
+            background: linear-gradient(180deg, rgba(10, 13, 33, 0.98), rgba(7, 10, 25, 0.98));
+            border-right: 1px solid var(--border);
+            padding: 26px 17px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            box-shadow: 15px 0 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 44px;
+        }
+
+        .logo-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #a72ddf, #5548e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(167, 45, 223, 0.35);
+        }
+
+        .logo-wave { width: 29px; height: 29px; }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f8f7ff;
+            letter-spacing: -0.4px;
+        }
+
+        .logo-text span { color: #a72ddf; }
+
+        .menu-title {
+            color: #686c88;
+            font-size: 9px;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+            margin: 0 12px 11px;
+        }
+
+        .nav { list-style: none; }
+
+        .nav li { margin-bottom: 5px; }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 11px;
+            font-size: 13px;
+            border: 1px solid transparent;
+            transition: background .25s ease, color .25s ease, border .25s ease, transform .25s ease;
+        }
+
+        .nav a:hover {
+            background: rgba(85, 72, 232, 0.08);
+            border-color: rgba(110, 99, 245, 0.12);
+            color: var(--text);
+            transform: translateX(2px);
+        }
+
+        .nav a.active {
+            background: linear-gradient(135deg, rgba(167, 45, 223, 0.16), rgba(85, 72, 232, 0.13));
+            border-color: rgba(167, 45, 223, 0.22);
+            color: #d89df0;
+            box-shadow: inset 0 0 25px rgba(167, 45, 223, 0.035);
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            color: inherit;
+        }
+
+        .device-status {
+            margin-top: auto;
+            padding: 14px;
+            background: linear-gradient(135deg, rgba(17, 22, 49, 0.9), rgba(12, 16, 38, 0.9));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.18);
+        }
+
+        .device-icon {
+            width: 39px; height: 39px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(85, 72, 232, 0.18), rgba(167, 45, 223, 0.12));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .device-name { font-size: 12px; font-weight: 500; }
+        .device-online { color: var(--safe); font-size: 10px; margin-top: 4px; }
+
+        /* MAIN */
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 31px 40px 50px;
+            position: relative;
+        }
+
+        .main::before {
+            content: "";
+            position: fixed;
+            width: 450px; height: 450px;
+            right: -180px; top: 90px;
+            background: radial-gradient(circle, rgba(167,45,223,.07), transparent 65%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 29px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            font-weight: 650;
+            letter-spacing: -0.7px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 41px; height: 41px;
+            background: rgba(15, 19, 43, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--purple-light);
+            background: rgba(167, 45, 223, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(167,45,223,.25), rgba(85,72,232,.24));
+            border: 1px solid rgba(167,45,223,.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e0a7f4;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(167,45,223,.10);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(17, 22, 49, 0.88), rgba(11, 15, 35, 0.88));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(130, 115, 210, 0.28);
+            box-shadow: 0 22px 65px rgba(0,0,0,.34);
+        }
+
+        /* LIVE SOUND CARD */
+        .live-card {
+            padding: 28px;
+            min-height: 420px;
+        }
+
+        .live-card::before {
+            content: "";
+            position: absolute;
+            width: 360px; height: 360px;
+            right: -220px; top: -220px;
+            border-radius: 50%;
+            border: 1px solid rgba(167,45,223,.17);
+            box-shadow: 0 0 60px rgba(85,72,232,.06);
+        }
+
+        .live-card::after {
+            content: "";
+            position: absolute;
+            width: 230px; height: 230px;
+            right: -150px; top: -150px;
+            border-radius: 50%;
+            border: 1px solid rgba(85,72,232,.10);
+        }
+
+        .live-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .label {
+            color: #747a9a;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+        }
+
+        .listening {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #38d97c;
+            font-size: 11px;
+        }
+
+        .live-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--safe);
+            box-shadow: 0 0 10px rgba(34,197,94,.85);
+            animation: pulse 1.8s infinite;
+        }
+
+        .live-dot.idle {
+            background: #6b7280;
+            box-shadow: none;
+            animation: none;
+        }
+
+        .live-dot.recording {
+            background: #ef4444;
+            box-shadow: 0 0 12px rgba(239,68,68,.9);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .55; transform: scale(.75); }
+        }
+
+        .ai-status {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 9px;
+            border: 1px solid transparent;
+        }
+
+        .offline {
+            color: #45dc86;
+            background: rgba(34,197,94,.07);
+            border-color: rgba(34,197,94,.10);
+        }
+
+        .ai-pill {
+            color: #c58df1;
+            background: linear-gradient(135deg, rgba(167,45,223,.11), rgba(85,72,232,.10));
+            border-color: rgba(167,45,223,.14);
+        }
+
+        .sound-center {
+            text-align: center;
+            margin-top: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sound-icon {
+            width: 82px; height: 82px;
+            margin: auto;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(167,45,223,.16), rgba(85,72,232,.13));
+            border: 1px solid rgba(167,45,223,.36);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 0 35px rgba(167,45,223,.12), inset 0 0 25px rgba(85,72,232,.06);
+            animation: soundGlow 2.8s ease-in-out infinite;
+            transition: border-color .3s, box-shadow .3s;
+        }
+
+        .sound-icon.recording {
+            border-color: rgba(239,68,68,.55);
+            box-shadow: 0 0 40px rgba(239,68,68,.25);
+            animation: none;
+        }
+
+        @keyframes soundGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(167,45,223,.10); }
+            50% { box-shadow: 0 0 45px rgba(167,45,223,.22); }
+        }
+
+        .sound-center h2 {
+            margin-top: 17px;
+            font-size: 24px;
+            font-weight: 650;
+        }
+
+        .sound-center p {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Record controls */
+        .record-controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .rec-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.04);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: .25s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .rec-btn:hover:not(:disabled) {
+            border-color: var(--border-hover);
+            background: rgba(167,45,223,.12);
+            transform: translateY(-1px);
+        }
+
+        .rec-btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .rec-btn.primary {
+            background: linear-gradient(135deg, rgba(167,45,223,.22), rgba(85,72,232,.18));
+            border-color: rgba(167,45,223,.35);
+            color: #e0b0f5;
+        }
+
+        .rec-btn.danger {
+            background: rgba(239,68,68,.12);
+            border-color: rgba(239,68,68,.35);
+            color: #ff7b7b;
+        }
+
+        .rec-btn.success {
+            background: rgba(34,197,94,.12);
+            border-color: rgba(34,197,94,.3);
+            color: #4ade80;
+        }
+
+        .record-status {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            min-height: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .record-status.error { color: #ff6b6b; }
+        .record-status.success { color: #4ade80; }
+
+        .confidence {
+            margin-top: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .confidence-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .confidence-header strong { color: #c68af0; }
+
+        .progress {
+            height: 6px;
+            background: rgba(255,255,255,.055);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple), var(--blue-light));
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(167,45,223,.35);
+            transition: width .6s ease;
+        }
+
+        /* Rest of cards (unchanged styles) */
+        .alert-card { padding: 25px; }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .card-header h3 { font-size: 14px; font-weight: 600; }
+
+        .view {
+            color: #c98cf1;
+            font-size: 10px;
+            text-decoration: none;
+            transition: .2s;
+        }
+        .view:hover { color: white; }
+
+        .alert-box {
+            padding: 17px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(239,68,68,.055), rgba(120,20,40,.035));
+            border: 1px solid rgba(239,68,68,.22);
+            display: flex;
+            gap: 13px;
+        }
+
+        .alert-icon {
+            width: 43px; height: 43px;
+            flex-shrink: 0;
+            border-radius: 11px;
+            background: rgba(239,68,68,.10);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .alert-content { flex: 1; }
+        .alert-content h4 { font-size: 13px; font-weight: 600; }
+        .alert-content p {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .priority {
+            display: inline-block;
+            margin-top: 9px;
+            padding: 4px 7px;
+            border-radius: 5px;
+            background: rgba(239,68,68,.10);
+            color: #ff6262;
+            font-size: 8px;
+            letter-spacing: .5px;
+        }
+
+        .delivery {
+            margin-top: 17px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .delivery-item {
+            flex: 1;
+            padding: 10px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid var(--border);
+            font-size: 9px;
+            color: var(--muted);
+        }
+        .delivery-item span { color: var(--safe); margin-right: 4px; }
+
+        .emergency {
+            margin-top: 14px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(239,68,68,.25);
+            background: rgba(239,68,68,.025);
+            color: #ff5f5f;
+            font-size: 10px;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .emergency:hover {
+            background: rgba(239,68,68,.08);
+            border-color: rgba(239,68,68,.45);
+        }
+
+        .stats {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat { padding: 20px; }
+
+        .stat-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .stat-icon {
+            width: 35px; height: 35px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .icon-purple {
+            background: linear-gradient(135deg, rgba(167,45,223,.15), rgba(85,72,232,.10));
+            color: #c18af0;
+        }
+        .icon-orange { background: rgba(245,158,11,.09); color: var(--warning); }
+        .icon-green { background: rgba(34,197,94,.09); color: var(--safe); }
+        .icon-blue { background: rgba(59,130,246,.09); color: #62a0ff; }
+
+        .stat h2 {
+            margin-top: 17px;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        .stat p { margin-top: 5px; color: var(--subtle); font-size: 9px; }
+
+        .environment { padding: 23px; min-height: 275px; }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .location-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: rgba(79,140,255,.09);
+            color: var(--info);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .location strong { display: block; font-size: 12px; }
+        .location span { color: var(--subtle); font-size: 9px; }
+
+        .environment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .env-box {
+            padding: 13px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .env-box span {
+            color: var(--subtle);
+            display: block;
+            font-size: 9px;
+            margin-bottom: 6px;
+        }
+        .env-box strong { font-size: 13px; }
+        .moderate { color: var(--warning); }
+
+        .environment-sounds { margin-top: 17px; }
+        .environment-sounds p {
+            color: var(--subtle);
+            font-size: 9px;
+            margin-bottom: 8px;
+        }
+
+        .sound-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .sound-tag {
+            padding: 6px 9px;
+            background: linear-gradient(135deg, rgba(167,45,223,.10), rgba(85,72,232,.08));
+            color: #bd89e6;
+            border: 1px solid rgba(167,45,223,.10);
+            border-radius: 7px;
+            font-size: 9px;
+        }
+
+        .watch-card { padding: 23px; min-height: 275px; }
+
+        .watch-main {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 13px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid var(--border);
+        }
+
+        .watch-big {
+            width: 53px; height: 53px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(85,72,232,.14), rgba(167,45,223,.10));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .watch-info strong { font-size: 13px; display: block; }
+        .watch-info span {
+            color: var(--safe);
+            font-size: 9px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .watch-details { margin-top: 15px; }
+
+        .watch-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 10px;
+        }
+        .watch-row:last-child { border-bottom: none; }
+        .watch-row span:first-child { color: var(--muted); }
+        .watch-row span:last-child { color: var(--text); }
+        .pattern { color: #c58ded !important; }
+
+        .activity { padding: 23px; min-height: 300px; }
+
+        .chart {
+            height: 165px;
+            margin-top: 23px;
+            display: flex;
+            align-items: flex-end;
+            gap: 13px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .chart::before {
+            content: "";
+            position: absolute;
+            left: 0; right: 0;
+            top: 50%;
+            border-top: 1px dashed rgba(130,115,210,.08);
+        }
+
+        .bar-wrap {
+            height: 100%;
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bar {
+            width: 65%;
+            max-width: 27px;
+            border-radius: 6px 6px 2px 2px;
+            background: linear-gradient(180deg, rgba(167,45,223,.65), rgba(85,72,232,.18));
+            transition: .25s;
+            box-shadow: 0 0 15px rgba(167,45,223,.08);
+        }
+
+        .bar:hover, .bar.active {
+            background: linear-gradient(180deg, var(--purple-light), var(--blue));
+            box-shadow: 0 0 20px rgba(167,45,223,.25);
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-around;
+            color: var(--subtle);
+            font-size: 8px;
+            padding-top: 9px;
+        }
+
+        .recent { padding: 23px; min-height: 300px; }
+
+        .detection {
+            display: flex;
+            align-items: center;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .detection:last-child { border-bottom: none; }
+
+        .detection-icon {
+            width: 37px; height: 37px;
+            margin-right: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(130,115,210,.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detection-info { flex: 1; }
+        .detection-info strong {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .detection-info span {
+            display: block;
+            color: var(--subtle);
+            font-size: 8px;
+            margin-top: 3px;
+        }
+
+        .confidence-value {
+            color: #c68df0;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .ai-profile {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .ai-card, .profile-card { padding: 22px; }
+
+        .ai-content {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .ai-icon {
+            width: 48px; height: 48px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(167,45,223,.16), rgba(85,72,232,.12));
+            color: #d08df0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            border: 1px solid rgba(167,45,223,.15);
+        }
+
+        .ai-content h3 { font-size: 13px; }
+        .ai-content p {
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 5px;
+        }
+
+        .ai-button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 11px;
+            border: 1px solid rgba(167,45,223,.25);
+            border-radius: 9px;
+            background: linear-gradient(135deg, rgba(167,45,223,.12), rgba(85,72,232,.10));
+            color: #d092ef;
+            cursor: pointer;
+            font-size: 10px;
+            transition: .25s;
+        }
+        .ai-button:hover {
+            background: linear-gradient(135deg, rgba(167,45,223,.22), rgba(85,72,232,.17));
+            border-color: rgba(167,45,223,.45);
+            transform: translateY(-1px);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .profile-item {
+            padding: 11px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid var(--border);
+        }
+        .profile-item span {
+            color: var(--subtle);
+            display: block;
+            font-size: 8px;
+            margin-bottom: 5px;
+        }
+        .profile-item strong { font-size: 10px; }
+        .enabled { color: var(--safe); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1150px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .dashboard { grid-template-columns: 1fr; }
+            .ai-profile { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 76px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+            .logo-text, .menu-title, .nav span, .device-status { display: none; }
+            .logo { justify-content: center; padding: 0; margin-bottom: 40px; }
+            .nav a { justify-content: center; padding: 13px 8px; }
+            .main {
+                margin-left: 76px;
+                width: calc(100% - 76px);
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .main { padding: 18px 15px 35px; }
+            .topbar { align-items: flex-start; }
+            .welcome h1 { font-size: 21px; }
+            .welcome p { font-size: 11px; }
+            .top-actions .icon-btn { display: none; }
+            .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .dashboard { gap: 14px; }
+            .environment-grid, .profile-grid { grid-template-columns: 1fr; }
+            .live-card { padding: 21px; }
+            .alert-card, .environment, .watch-card, .activity, .recent, .ai-card, .profile-card { padding: 19px; }
+        }
+
+        @media (max-width: 450px) {
+            .stats { grid-template-columns: 1fr; }
+            .delivery { flex-direction: column; }
+            .topbar { gap: 12px; }
+            .avatar { width: 38px; height: 38px; }
+            .sound-center h2 { font-size: 21px; }
+            .record-controls { gap: 8px; }
+            .rec-btn { padding: 9px 14px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 48 48" class="logo-wave">
+                    <path d="M7 24h7l3-9 5 18 5-18 3 9h11"
+                          fill="none"
+                          stroke="white"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="logo-text">Sound<span>Sense</span></div>
+        </div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <ul class="nav">
+            <li>
+                <a href="#" class="active">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sound-analysis/">
+                    <span class="nav-icon">◷</span>
+                    <span>Sound Analysis</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="nav-icon">◎</span>
+                    <span>Environment</span>
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'sound_history' %}">
+                    <span class="nav-icon">📊</span>
+                    <span>Sound History</span>
+                </a>
+            </li>
+            <li>
+                <a href="/speech/">
+                    <span class="nav-icon">✦</span>
+                    <span>AI Assistant</span>
+                </a>
+            </li>
+            <li>
+                <a href="/announcement/">
+                    <span class="nav-icon">🎤</span>
+                    <span>Public Announcement</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="menu-title" style="margin-top:30px;">Safety & Devices</div>
+
+        <ul class="nav">
+            <li>
+                <a href="#">
+                    <span class="nav-icon">🔔</span>
+                    <span>Alerts</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="nav-icon">⌚</span>
+                    <span>Smartwatch</span>
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'profile' %}">
+                    <span class="nav-icon">♙</span>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="device-status">
+            <div class="device-icon">⌚</div>
+            <div>
+                <div class="device-name">Smartwatch</div>
+                <div class="device-online">● Connected</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="welcome">
+                <h1>Good afternoon, {{ user.name }}</h1>
+                <p>Your environment is being monitored.</p>
+            </div>
+            <div class="top-actions">
+                <button class="icon-btn">♧</button>
+                <button class="icon-btn">⚙</button>
+                <div class="avatar">{{ user.name|first|upper }}</div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+
+            <!-- LIVE SOUND MONITORING + RECORDER -->
+            <section class="card live-card">
+
+                <div class="live-header">
+                    <span class="label">Live Environmental Awareness</span>
+                    <span class="listening" id="listeningStatus">
+                        <span class="live-dot idle" id="liveDot"></span>
+                        <span id="listeningText">Ready to listen</span>
+                    </span>
+                </div>
+
+                <div class="ai-status">
+                    <span class="status-pill offline">✓ Offline AI Ready</span>
+                    <span class="status-pill ai-pill">AI Classification</span>
+                </div>
+
+                <div class="sound-center">
+                    <div class="sound-icon" id="soundIcon">🔊</div>
+                    <h2 id="detectedSound">Waiting for sound…</h2>
+                    <p id="detectedTime">Record a short clip to analyze</p>
+                </div>
+
+                <!-- Integrated record controls -->
+                <div class="record-controls">
+                    <button class="rec-btn primary" id="btnStart" type="button">
+                        ● Record
+                    </button>
+                    <button class="rec-btn danger" id="btnStop" type="button" disabled>
+                        ■ Stop
+                    </button>
+                    <button class="rec-btn success" id="btnAnalyze" type="button" disabled>
+                        ✦ Analyze
+                    </button>
+                </div>
+
+                <div class="record-status" id="recordStatus"></div>
+
+                <div class="confidence">
+                    <div class="confidence-header">
+                        <span>AI Confidence</span>
+                        <strong id="confidenceValue">—</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SAFETY ALERT (unchanged) -->
+            <section class="card alert-card">
+                <div class="card-header">
+                    <h3>Attention Required</h3>
+                    <a href="#" class="view">View alerts</a>
+                </div>
+                <div class="alert-box">
+                    <div class="alert-icon">!</div>
+                    <div class="alert-content">
+                        <h4>Siren detected</h4>
+                        <p>A potentially dangerous sound was detected nearby.</p>
+                        <span class="priority">HIGH PRIORITY</span>
+                    </div>
+                </div>
+                <div class="delivery">
+                    <div class="delivery-item"><span>✓</span> Phone alert</div>
+                    <div class="delivery-item"><span>✓</span> Watch vibration</div>
+                </div>
+                <button class="emergency">Emergency Escalation</button>
+            </section>
+
+            <!-- STATISTICS -->
+            <div class="stats">
+                <div class="card stat">
+                    <div class="stat-head">
+                        <span>Sounds Detected</span>
+                        <div class="stat-icon icon-purple">🔊</div>
+                    </div>
+                    <h2>47</h2>
+                    <p>Today</p>
+                </div>
+                <div class="card stat">
+                    <div class="stat-head">
+                        <span>Safety Alerts</span>
+                        <div class="stat-icon icon-orange">⚠</div>
+                    </div>
+                    <h2>05</h2>
+                    <p>Requires attention</p>
+                </div>
+                <div class="card stat">
+                    <div class="stat-head">
+                        <span>Listening Time</span>
+                        <div class="stat-icon icon-green">◷</div>
+                    </div>
+                    <h2>2h 34m</h2>
+                    <p>Active monitoring</p>
+                </div>
+                <div class="card stat">
+                    <div class="stat-head">
+                        <span>AI Accuracy</span>
+                        <div class="stat-icon icon-blue">✦</div>
+                    </div>
+                    <h2>94.2%</h2>
+                    <p>Recent detections</p>
+                </div>
+            </div>
+
+            <!-- ENVIRONMENT -->
+            <section class="card environment">
+                <div class="card-header">
+                    <h3>AI Environment Awareness</h3>
+                    <a href="#" class="view">Details</a>
+                </div>
+                <div class="location">
+                    <div class="location-icon">📍</div>
+                    <div>
+                        <strong>Current Location</strong>
+                        <span>Location-tagged detection active</span>
+                    </div>
+                </div>
+                <div class="environment-grid">
+                    <div class="env-box">
+                        <span>Environment</span>
+                        <strong>Urban</strong>
+                    </div>
+                    <div class="env-box">
+                        <span>Noise Level</span>
+                        <strong class="moderate">Moderate</strong>
+                    </div>
+                </div>
+                <div class="environment-sounds">
+                    <p>Recent environmental sounds</p>
+                    <div class="sound-tags">
+                        <span class="sound-tag">🚗 Vehicles</span>
+                        <span class="sound-tag">🗣 Speech</span>
+                        <span class="sound-tag">🚨 Siren</span>
+                        <span class="sound-tag">🔔 Doorbell</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SMARTWATCH -->
+            <section class="card watch-card">
+                <div class="card-header">
+                    <h3>Wearable Integration</h3>
+                    <a href="#" class="view">Manage</a>
+                </div>
+                <div class="watch-main">
+                    <div class="watch-big">⌚</div>
+                    <div class="watch-info">
+                        <strong>SoundSense Watch</strong>
+                        <span>● Connected</span>
+                    </div>
+                </div>
+                <div class="watch-details">
+                    <div class="watch-row">
+                        <span>Last vibration</span>
+                        <span>12:42 PM</span>
+                    </div>
+                    <div class="watch-row">
+                        <span>Alert pattern</span>
+                        <span class="pattern">● ● — ●</span>
+                    </div>
+                    <div class="watch-row">
+                        <span>Battery</span>
+                        <span>82%</span>
+                    </div>
+                    <div class="watch-row">
+                        <span>Connection</span>
+                        <span style="color:var(--safe)">Stable</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACTIVITY -->
+            <section class="card activity">
+                <div class="card-header">
+                    <h3>Sound Activity</h3>
+                    <span style="color:var(--subtle);font-size:10px;">Today</span>
+                </div>
+                <div class="chart">
+                    <div class="bar-wrap"><div class="bar" style="height:30%"></div></div>
+                    <div class="bar-wrap"><div class="bar" style="height:52%"></div></div>
+                    <div class="bar-wrap"><div class="bar" style="height:40%"></div></div>
+                    <div class="bar-wrap"><div class="bar active" style="height:78%"></div></div>
+                    <div class="bar-wrap"><div class="bar" style="height:61%"></div></div>
+                    <div class="bar-wrap"><div class="bar" style="height:43%"></div></div>
+                    <div class="bar-wrap"><div class="bar" style="height:68%"></div></div>
+                </div>
+                <div class="chart-labels">
+                    <span>6 AM</span><span>9 AM</span><span>12 PM</span>
+                    <span>3 PM</span><span>6 PM</span><span>9 PM</span><span>Now</span>
+                </div>
+            </section>
+
+            <!-- RECENT DETECTIONS -->
+            <section class="card recent">
+                <div class="card-header">
+                    <h3>Recent Detections</h3>
+                    <a href="#" class="view">Full history</a>
+                </div>
+                <div class="detection">
+                    <div class="detection-icon">🚨</div>
+                    <div class="detection-info">
+                        <strong>Siren</strong>
+                        <span>12:42 PM · High Priority</span>
+                    </div>
+                    <span class="confidence-value">96%</span>
+                </div>
+                <div class="detection">
+                    <div class="detection-icon">🚗</div>
+                    <div class="detection-info">
+                        <strong>Vehicle Horn</strong>
+                        <span>12:31 PM · Medium</span>
+                    </div>
+                    <span class="confidence-value">94%</span>
+                </div>
+                <div class="detection">
+                    <div class="detection-icon">🔔</div>
+                    <div class="detection-info">
+                        <strong>Doorbell</strong>
+                        <span>12:18 PM · Medium</span>
+                    </div>
+                    <span class="confidence-value">89%</span>
+                </div>
+                <div class="detection">
+                    <div class="detection-icon">🌧️</div>
+                    <div class="detection-info">
+                        <strong>Rain</strong>
+                        <span>11:56 AM · Low</span>
+                    </div>
+                    <span class="confidence-value">91%</span>
+                </div>
+            </section>
+
+            <!-- AI + PROFILE -->
+            <div class="ai-profile">
+                <section class="card ai-card">
+                    <div class="ai-content">
+                        <div class="ai-icon">✦</div>
+                        <div>
+                            <h3>SoundSense AI Assistant</h3>
+                            <p>Ask about detected sounds, alerts, and your environment.</p>
+                        </div>
+                    </div>
+                    <button class="ai-button">Ask SoundSense AI</button>
+                </section>
+
+                <section class="card profile-card">
+                    <div class="card-header">
+                        <h3>Personal Sound Profile</h3>
+                        <a href="#" class="view">Edit</a>
+                    </div>
+                    <div class="profile-grid">
+                        <div class="profile-item">
+                            <span>Active profile</span>
+                            <strong>Safety Focus</strong>
+                        </div>
+                        <div class="profile-item">
+                            <span>Alert sensitivity</span>
+                            <strong>High</strong>
+                        </div>
+                        <div class="profile-item">
+                            <span>False-alert reduction</span>
+                            <strong class="enabled">Enabled</strong>
+                        </div>
+                        <div class="profile-item">
+                            <span>Attention-aware alerts</span>
+                            <strong class="enabled">Enabled</strong>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+</div>
+<script>
+(function () {
+    // ---- Elements ----
+    const btnStart   = document.getElementById('btnStart');
+    const btnStop    = document.getElementById('btnStop');
+    const btnAnalyze = document.getElementById('btnAnalyze');
+    const recordStatus = document.getElementById('recordStatus');
+    const liveDot    = document.getElementById('liveDot');
+    const listeningText = document.getElementById('listeningText');
+    const soundIcon  = document.getElementById('soundIcon');
+    const detectedSound = document.getElementById('detectedSound');
+    const detectedTime  = document.getElementById('detectedTime');
+    const confidenceValue = document.getElementById('confidenceValue');
+    const progressBar = document.getElementById('progressBar');
+
+    // ---- State ----
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedBlob = null;
+    let stream = null;
+
+    // ---- CSRF helper ----
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken');
+
+    function setStatus(msg, type = '') {
+        recordStatus.textContent = msg || '';
+        recordStatus.className = 'record-status' + (type ? ' ' + type : '');
+    }
+
+    function setListening(mode) {
+        liveDot.className = 'live-dot';
+        if (mode === 'recording') {
+            liveDot.classList.add('recording');
+            listeningText.textContent = 'Recording…';
+            soundIcon.classList.add('recording');
+        } else if (mode === 'analyzing') {
+            liveDot.classList.add('recording');
+            listeningText.textContent = 'Analyzing…';
+            soundIcon.classList.remove('recording');
+        } else if (mode === 'done') {
+            listeningText.textContent = 'Listening Active';
+            soundIcon.classList.remove('recording');
+        } else {
+            liveDot.classList.add('idle');
+            listeningText.textContent = 'Ready to listen';
+            soundIcon.classList.remove('recording');
+        }
+    }
+
+    // ---- Start recording ----
+    btnStart.addEventListener('click', async () => {
+        try {
+            setStatus('');
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            audioChunks = [];
+            recordedBlob = null;
+
+            const options = { mimeType: 'audio/webm;codecs=opus' };
+            if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+                options.mimeType = 'audio/webm';
+            }
+
+            mediaRecorder = new MediaRecorder(stream, options);
+
+            mediaRecorder.ondataavailable = (e) => {
+                if (e.data.size > 0) audioChunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = () => {
+                recordedBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                btnAnalyze.disabled = false;
+                setStatus('Recording ready — click Analyze');
+                setListening('idle');
+                if (stream) {
+                    stream.getTracks().forEach(t => t.stop());
+                    stream = null;
+                }
+            };
+
+            mediaRecorder.start(200);
+
+            btnStart.disabled = true;
+            btnStop.disabled = false;
+            btnAnalyze.disabled = true;
+
+            setListening('recording');
+            setStatus('Recording… speak or make a sound');
+            detectedSound.textContent = 'Recording…';
+            detectedTime.textContent = 'Click Stop when finished';
+            confidenceValue.textContent = '—';
+            progressBar.style.width = '0%';
+        } catch (err) {
+            console.error(err);
+            setStatus('Microphone access denied or unavailable.', 'error');
+            setListening('idle');
+        }
+    });
+
+    // ---- Stop recording ----
+    btnStop.addEventListener('click', () => {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+            mediaRecorder.stop();
+            btnStart.disabled = false;
+            btnStop.disabled = true;
+        }
+    });
+
+    // ---- Analyze ----
+    btnAnalyze.addEventListener('click', async () => {
+        if (!recordedBlob) {
+            setStatus('No recording available.', 'error');
+            return;
+        }
+
+        btnStart.disabled = true;
+        btnStop.disabled = true;
+        btnAnalyze.disabled = true;
+        setListening('analyzing');
+        setStatus('Uploading & analyzing with YAMNet…');
+        detectedSound.textContent = 'Analyzing…';
+        detectedTime.textContent = 'Please wait';
+
+        const formData = new FormData();
+        formData.append('audio', recordedBlob, 'recording.webm');
+
+        try {
+            const res = await fetch('/analyze-voice/', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': csrftoken
+                },
+                credentials: 'same-origin'
+            });
+
+            const contentType = res.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) {
+                const text = await res.text();
+                console.error('Non-JSON response:', text.slice(0, 300));
+                throw new Error(`Server returned HTML (status ${res.status}). Check CSRF / view errors.`);
+            }
+
+            const data = await res.json();
+
+            if (!res.ok || data.error) {
+                throw new Error(data.error || `Request failed (${res.status})`);
+            }
+
+            // ---------- SUCCESS: Multi-event handling ----------
+            const results = data.results || [];
+            const primary = results[0];
+
+            if (primary) {
+                // Main detected sound
+                detectedSound.textContent = primary.Sound || data.detected_sound || 'Unknown';
+
+                // Show other detected sounds
+                if (results.length > 1) {
+                    const others = results.slice(1, 4)
+                        .map(r => `${r.Sound} (${Math.round(r.Confidence)}%)`)
+                        .join(' · ');
+                    detectedTime.textContent = `Also: ${others}`;
+                } else {
+                    const dur = data.duration ? data.duration.toFixed(1) + 's' : '';
+                    detectedTime.textContent = dur ? `Analyzed • ${dur} clip` : 'Just analyzed';
+                }
+
+                // Confidence (already percentage from backend)
+                let conf = Number(primary.Confidence ?? data.confidence);
+                if (conf <= 1) conf = conf * 100;   // safety
+                conf = Math.round(conf);
+
+                confidenceValue.textContent = conf + '%';
+                progressBar.style.width = Math.min(100, conf) + '%';
+            } else {
+                detectedSound.textContent = data.detected_sound || 'No clear sound';
+                detectedTime.textContent = 'Try a clearer recording';
+                confidenceValue.textContent = '—';
+                progressBar.style.width = '0%';
+            }
+
+            setStatus('Analysis complete', 'success');
+            setListening('done');
+
+        } catch (err) {
+            console.error(err);
+            setStatus(err.message || 'Something went wrong.', 'error');
+            detectedSound.textContent = 'Analysis failed';
+            detectedTime.textContent = 'Try recording again';
+            setListening('idle');
+        } finally {
+            btnStart.disabled = false;
+            btnStop.disabled = true;
+            btnAnalyze.disabled = true;
+            recordedBlob = null;
+        }
+    });
+
+})();
+</script>

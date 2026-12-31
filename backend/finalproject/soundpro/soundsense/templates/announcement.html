@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundSense | AI Announcement Extraction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --page: #080a1b;
+            --card: #0e1128;
+            --card-soft: #111630;
+            --field: #0a0d21;
+            --border: #242846;
+            --text: #f1f1fa;
+            --muted: #858ba7;
+            --purple: #a52ee0;
+            --purple-light: #d18af0;
+            --blue: #5548e8;
+            --green: #30d17b;
+            --red: #ff647c;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 80% 0%,
+                    rgba(111, 44, 192, 0.12),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 5% 90%,
+                    rgba(85, 72, 232, 0.08),
+                    transparent 28%
+                ),
+                var(--page);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .main {
+            width: 100%;
+            max-width: 1180px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 42px 32px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            margin-bottom: 9px;
+            color: var(--purple-light);
+            font-size: 11px;
+            font-weight: 650;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+        }
+
+        .page-description {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .model-badge {
+            flex: 0 0 auto;
+            padding: 9px 13px;
+            border: 1px solid rgba(165, 46, 224, 0.28);
+            border-radius: 10px;
+            background: rgba(165, 46, 224, 0.09);
+            color: #d89af0;
+            font-size: 12px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .card {
+            min-width: 0;
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(17, 21, 47, 0.96), rgba(13, 17, 40, 0.96));
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .heading-icon {
+            display: grid;
+            flex: 0 0 43px;
+            width: 43px;
+            height: 43px;
+            place-items: center;
+            border: 1px solid rgba(165, 46, 224, 0.2);
+            border-radius: 13px;
+            background: linear-gradient(
+                145deg,
+                rgba(165, 46, 224, 0.22),
+                rgba(85, 72, 232, 0.18)
+            );
+            font-size: 19px;
+        }
+
+        .card-heading h2 {
+            margin: 1px 0 4px;
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .card-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .recording-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 650;
+            transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+        }
+
+        .button:hover:not(:disabled) {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        .button:focus-visible,
+        .file-input:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid rgba(209, 138, 240, 0.8);
+            outline-offset: 3px;
+        }
+
+        .button:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button-start {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            box-shadow: 0 7px 20px rgba(85, 72, 232, 0.2);
+        }
+
+        .button-stop {
+            border-color: rgba(255, 100, 124, 0.3);
+            background: rgba(255, 100, 124, 0.1);
+            color: #ff8798;
+        }
+
+        .button-submit {
+            width: 100%;
+            min-height: 46px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            box-shadow: 0 8px 22px rgba(85, 72, 232, 0.2);
+        }
+
+        .recording-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 39px;
+            padding: 9px 12px;
+            border: 1px solid rgba(165, 46, 224, 0.14);
+            border-radius: 9px;
+            background: rgba(165, 46, 224, 0.055);
+            color: #c99be0;
+            font-size: 11px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            flex: 0 0 7px;
+            border-radius: 50%;
+            background: var(--purple-light);
+        }
+
+        .recording-status.is-recording .status-dot {
+            background: var(--red);
+            box-shadow: 0 0 12px rgba(255, 100, 124, 0.75);
+            animation: pulse 1.1s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        .divider {
+            height: 1px;
+            margin: 21px 0;
+            background: var(--border);
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd0e4;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .file-input {
+            display: block;
+            width: 100%;
+            min-height: 45px;
+            padding: 7px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--field);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .file-input::file-selector-button {
+            min-height: 29px;
+            margin-right: 10px;
+            padding: 5px 10px;
+            border: 1px solid rgba(165, 46, 224, 0.25);
+            border-radius: 7px;
+            background: rgba(165, 46, 224, 0.12);
+            color: #e2b1f4;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .file-hint {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .submit-wrap {
+            margin-top: 17px;
+        }
+
+        .error-card {
+            grid-column: 1 / -1;
+            padding: 15px 18px;
+            border: 1px solid rgba(255, 100, 124, 0.28);
+            border-radius: 12px;
+            background: rgba(255, 100, 124, 0.08);
+            color: #ff9aa8;
+            font-size: 12px;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .result-card {
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(17, 21, 47, 0.96), rgba(13, 17, 40, 0.96));
+        }
+
+        .result-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .result-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+        }
+
+        .result-heading .heading-icon {
+            width: 37px;
+            height: 37px;
+            flex-basis: 37px;
+            border-radius: 11px;
+            font-size: 16px;
+        }
+
+        .result-heading h2 {
+            font-size: 14px;
+        }
+
+        .result-heading p {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 180px;
+            padding: 14px;
+            resize: vertical;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: #0a0d21;
+            color: #e6e8f4;
+            font-family: inherit;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .summary-area {
+            min-height: 180px;
+        }
+
+        .voice-card {
+            grid-column: 1 / -1;
+        }
+
+        .audio-player {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        .no-audio {
+            padding: 14px;
+            border: 1px dashed var(--border);
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .processing-note {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media (max-width: 760px) {
+            .main {
+                padding: 30px 20px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .main {
+                padding: 24px 14px;
+            }
+
+            .page-header {
+                display: block;
+            }
+
+            .model-badge {
+                display: inline-block;
+                margin-top: 14px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .recording-panel {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .button {
+                padding-right: 10px;
+                padding-left: 10px;
+            }
+
+            .results {
+                grid-template-columns: 1fr;
+            }
+
+            .result-card.full-width,
+            .voice-card {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main">
+        <header class="page-header">
+            <div>
+                <div class="eyebrow">SoundSense Workspace</div>
+                <h1>AI Announcement Extraction</h1>
+                <p class="page-description">
+                    Record or upload an announcement. AI will extract the most
+                    important information and generate voice output.
+                </p>
+            </div>
+            <div class="model-badge">✦ &nbsp; AI Audio Processing</div>
+        </header>
+
+        {% if error %}
+            <div class="error-card" role="alert">
+                <strong>Processing error:</strong> {{ error }}
+            </div>
+            <br>
+        {% endif %}
+
+        <div class="content-grid">
+            <section class="card" aria-labelledby="recording-title">
+                <div class="card-heading">
+                    <div class="heading-icon" aria-hidden="true">🎙️</div>
+                    <div>
+                        <h2 id="recording-title">Live Audio Recording</h2>
+                        <p>Record an announcement using your microphone.</p>
+                    </div>
+                </div>
+
+                <div class="recording-panel">
+                    <button
+                        type="button"
+                        class="button button-start"
+                        id="startBtn"
+                    >
+                        <span aria-hidden="true">●</span>
+                        Start Recording
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-stop"
+                        id="stopBtn"
+                        disabled
+                    >
+                        <span aria-hidden="true">■</span>
+                        Stop Recording
+                    </button>
+                </div>
+
+                <p class="recording-status" id="status" role="status" aria-live="polite">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="statusText">Ready to record.</span>
+                </p>
+            </section>
+
+            <form method="POST" enctype="multipart/form-data" class="card" id="uploadForm">
+                {% csrf_token %}
+
+                <div class="card-heading">
+                    <div class="heading-icon" aria-hidden="true">📁</div>
+                    <div>
+                        <h2>Audio Input</h2>
+                        <p>Upload an audio file or record one in the panel.</p>
+                    </div>
+                </div>
+
+                <label class="field-label" for="audioInput">Choose an audio file</label>
+                <input
+                    class="file-input"
+                    type="file"
+                    name="audio_file"
+                    id="audioInput"
+                    accept="audio/*"
+                    required
+                >
+                <p class="file-hint">
+                    Supported audio files can be selected from your device.
+                </p>
+
+                <div class="submit-wrap">
+                    <button type="submit" class="button button-submit" id="submitBtn">
+                        Extract Important Information
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        {% if result %}
+            <section class="results" aria-label="Announcement extraction results">
+                <article class="result-card">
+                    <div class="result-heading">
+                        <div class="heading-icon" aria-hidden="true">📝</div>
+                        <div>
+                            <h2>Full Transcription</h2>
+                            <p>Text recognized from the announcement audio.</p>
+                        </div>
+                    </div>
+                    <textarea readonly aria-label="Full transcription">{{ result.transcription }}</textarea>
+                </article>
+
+                <article class="result-card">
+                    <div class="result-heading">
+                        <div class="heading-icon" aria-hidden="true">✦</div>
+                        <div>
+                            <h2>Important Information</h2>
+                            <p>Key details extracted from the announcement.</p>
+                        </div>
+                    </div>
+                    <textarea class="summary-area" readonly aria-label="Important information">{{ result.summary }}</textarea>
+                </article>
+
+                <article class="result-card voice-card">
+                    <div class="result-heading">
+                        <div class="heading-icon" aria-hidden="true">🔊</div>
+                        <div>
+                            <h2>Generated Voice Output</h2>
+                            <p>Listen to the generated announcement audio.</p>
+                        </div>
+                    </div>
+
+                    {% if result.voice_file %}
+                        <audio class="audio-player" controls>
+                            <source src="{{ result.voice_file.url }}" type="audio/mpeg">
+                            Your browser does not support audio playback.
+                        </audio>
+                    {% else %}
+                        <div class="no-audio">
+                            No generated voice file is available for this result.
+                        </div>
+                    {% endif %}
+                </article>
+            </section>
+        {% endif %}
+    </main>
+
+    <script>
+        const startBtn = document.getElementById("startBtn");
+        const stopBtn = document.getElementById("stopBtn");
+        const audioInput = document.getElementById("audioInput");
+        const status = document.getElementById("status");
+        const statusText = document.getElementById("statusText");
+        const uploadForm = document.getElementById("uploadForm");
+
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioStream = null;
+
+        function setStatus(message, isRecording = false) {
+            statusText.textContent = message;
+            status.classList.toggle("is-recording", isRecording);
+        }
+
+        startBtn.addEventListener("click", async () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                setStatus("Audio recording is not supported in this browser.");
+                return;
+            }
+
+            if (!window.MediaRecorder) {
+                setStatus("Recording is not supported in this browser.");
+                return;
+            }
+
+            try {
+                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+
+                const options = {};
+                if (MediaRecorder.isTypeSupported("audio/webm")) {
+                    options.mimeType = "audio/webm";
+                }
+
+                mediaRecorder = new MediaRecorder(audioStream, options);
+
+                mediaRecorder.addEventListener("dataavailable", (event) => {
+                    if (event.data && event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                });
+
+                mediaRecorder.addEventListener("stop", () => {
+                    const mimeType = mediaRecorder.mimeType || "audio/webm";
+                    const audioBlob = new Blob(audioChunks, { type: mimeType });
+                    const extension = mimeType.includes("ogg") ? "ogg" : "webm";
+                    const audioFile = new File(
+                        [audioBlob],
+                        "announcement." + extension,
+                        { type: mimeType }
+                    );
+
+                    const transfer = new DataTransfer();
+                    transfer.items.add(audioFile);
+                    audioInput.files = transfer.files;
+
+                    setStatus("Recording completed. Ready to process.");
+
+                    if (audioStream) {
+                        audioStream.getTracks().forEach((track) => track.stop());
+                        audioStream = null;
+                    }
+                });
+
+                mediaRecorder.start();
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                setStatus("Recording in progress...", true);
+            } catch (error) {
+                setStatus("Microphone access error: " + error.message);
+
+                if (audioStream) {
+                    audioStream.getTracks().forEach((track) => track.stop());
+                    audioStream = null;
+                }
+
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+        });
+
+        stopBtn.addEventListener("click", () => {
+            if (mediaRecorder && mediaRecorder.state !== "inactive") {
+                mediaRecorder.stop();
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+        });
+
+        audioInput.addEventListener("change", () => {
+            if (audioInput.files.length > 0) {
+                setStatus("Audio file selected. Ready to process.");
+            }
+        });
+
+        uploadForm.addEventListener("submit", () => {
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Processing Audio...";
+        });
+    </script>
+</body>
+</html>

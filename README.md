@@ -1,197 +1,120 @@
-# SoundSense-AI
+# SoundSense 2.0 — Final Project
 
-**AI-Powered Sound Analysis and Intelligent Audio Assistant**
+SoundSense is the existing Flutter + Django AI-powered sound analysis application, upgraded in six phases. This delivery keeps the original project structure and features and includes the Phase 1–5 improvements.
 
-SoundSense-AI is an intelligent audio analysis platform built with Flutter and Django. It uses the YAMNet machine learning model to identify and classify sounds from uploaded audio files and provides useful insights through an interactive dashboard.
-
-## Features
-
-- **User Authentication** – User registration and login.
-- **AI Sound Analysis** – Upload audio files and identify sounds using the YAMNet model.
-- **Sound History** – View previously analysed audio files and their results.
-- **Analytics Dashboard** – View sound analysis statistics and insights.
-- **PDF Reports** – Generate and view sound analysis reports.
-- **AI Voice & Text Assistant** – Convert voice to text and text to voice.
-- **Announcements** – Record or upload audio, generate transcriptions, extract key information, and create summaries.
-- **User Profile** – View and update account information.
-
-## Technology Stack
-
-### Frontend
-- Flutter
-- Dart
-- Material Design
-
-### Backend
-- Python
-- Django
-- Django REST Framework
-- REST APIs
-
-### Machine Learning
-- YAMNet
-- TensorFlow
-- Audio Classification
-
-### Database
-- SQLite / Configured Django Database
-
-## Project Structure
+## Project structure
 
 ```text
-SoundSense-AI/
-│
+SoundSense/
 ├── frontend/
-│   └── soundsenseflutter/
-│       ├── lib/
-│       │   ├── config/
-│       │   ├── pages/
-│       │   ├── widgets/
-│       │   └── main.dart
-│       └── pubspec.yaml
-│
+│   └── soundsenseflutter/       # Flutter Android/mobile application
 ├── backend/
 │   └── finalproject/
-│       └── soundpro/
+│       └── soundpro/            # Django backend
+│           ├── soundsense/      # App, APIs, templates, AI services
+│           ├── media/           # Existing sample/user audio media
+│           ├── db.sqlite3       # Existing SQLite database
 │           ├── manage.py
-│           ├── settings.py
-│           ├── urls.py
-│           └── application modules
-│
-└── README.md
+│           ├── requirements.txt
+│           └── .env.example
+├── README.md
+└── PHASE_6_FINAL_RELEASE.md
 ```
 
-## Installation and Setup
+## Existing and upgraded features
 
-### 1. Clone the Repository
+- Registration and login screens
+- Sound analysis using the existing YAMNet/TensorFlow pipeline
+- Sound history
+- Live sound monitoring page (device and permission support required)
+- Voice recording and analysis
+- Speech-to-text and text-to-speech tools
+- Announcement recording, transcription and summaries
+- User profile and existing administration pages
+- Refreshed Flutter welcome screen and shared visual theme
+- Centralized Flutter API base URL configuration
+- Backend health endpoint (`/api/health/`)
+- AI sound insights with confidence interpretation and cautious possible-event prompts
+- Sound analytics API and downloadable PDF report
 
-```bash
-After Peyment
-cd SoundSense-AI
-```
+## 1. Backend setup (Windows)
 
-### 2. Set Up the Django Backend
+Open PowerShell in `SoundSense\backend\finalproject\soundpro`:
 
-Navigate to the backend project directory:
-
-```bash
-cd backend/finalproject/soundpro
-```
-
-Create a virtual environment:
-
-```bash
+```powershell
 python -m venv venv
-```
-
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
-```
 
-Apply database migrations:
+# Development-only settings for this terminal session
+$env:DJANGO_SECRET_KEY = 'replace-with-a-long-random-secret-for-local-development'
+$env:DJANGO_DEBUG = '1'
+$env:DJANGO_ALLOWED_HOSTS = '127.0.0.1,localhost,10.0.2.2'
 
-```bash
+python manage.py check
 python manage.py migrate
+python manage.py runserver 0.0.0.0:8000
 ```
 
-Start the Django server:
+Check the backend at `http://127.0.0.1:8000/api/health/`.
 
-```bash
-python manage.py runserver
-```
+For first-time setup, use the included `.env.example` as a reference. Do not commit real API keys or production secrets. TensorFlow, TensorFlow Hub, SpeechBrain, PyAV and audio-device packages may require a compatible Python version and platform-specific system dependencies. If installation fails, record `python --version` and the complete pip error before changing package versions.
 
-Backend URL:
+## 2. Flutter setup
 
-```text
-http://127.0.0.1:8000/
-```
+Open a second terminal in `SoundSense\frontend\soundsenseflutter`:
 
-### 3. Set Up the Flutter Frontend
-
-Open another terminal and navigate to:
-
-```bash
-cd frontend/soundsenseflutter
-```
-
-Install Flutter dependencies:
-
-```bash
+```powershell
+flutter clean
 flutter pub get
-```
-
-Run the application:
-
-```bash
+flutter analyze
 flutter run
 ```
 
-For Chrome:
+The default API URL is `http://10.0.2.2:8000`, suitable for the standard Android emulator.
 
-```bash
-flutter run -d chrome
+For a physical Android phone and computer on the same Wi-Fi network, find the computer's LAN IPv4 address and run:
+
+```powershell
+flutter run --dart-define=SOUNDSENSE_API_URL=http://YOUR_PC_IP:8000
 ```
 
-## API Configuration
+Replace `YOUR_PC_IP` with the computer's actual LAN IP. Keep the Django server running with `runserver 0.0.0.0:8000`.
 
-Configure the backend URL in:
+## 3. Analytics and PDF endpoints
 
-```text
-lib/config/api_config.dart
-```
+- `GET /analytics-api/?email=YOUR_REGISTERED_EMAIL`
+- `GET /analytics-report.pdf?email=YOUR_REGISTERED_EMAIL`
 
-Example:
+These endpoints follow the existing email-based account convention in this project. They are not a substitute for authenticated, authorization-checked production APIs. Do not deploy publicly with personal data until proper API authentication and per-user authorization have been implemented and tested.
 
-```dart
-class ApiConfig {
-  static const String baseUrl = String.fromEnvironment(
-    'SOUNDSENSE_API_URL',
-    defaultValue: 'http://127.0.0.1:8000',
-  );
+## 4. Important backup instructions
 
-  static Uri endpoint(String path) {
-    final normalizedPath = path.startsWith('/') ? path : '/$path';
-    return Uri.parse('$baseUrl$normalizedPath');
-  }
-}
-```
+Before replacing an existing installation, make a separate backup of:
 
-For Android Emulator, use:
+- `backend/finalproject/soundpro/db.sqlite3`
+- `backend/finalproject/soundpro/media/`
+- Any local `.env` file and API credentials (store securely; do not share them)
 
-```text
-http://10.0.2.2:8000
-```
+This ZIP contains the project's existing SQLite database and media assets. Run migrations on a backup first if this is an existing live installation.
 
-## How It Works
+## 5. Validation status
 
-1. Users register or log in to SoundSense-AI.
-2. Users upload an audio file through the Flutter application.
-3. The audio file is sent to the Django backend.
-4. The backend processes the audio using the YAMNet model.
-5. The model identifies possible sound categories and confidence scores.
-6. Analysis results are returned to the Flutter application.
-7. Users can view analysis history, analytics, and PDF reports.
+The source package was checked for ZIP integrity and Python files were syntax-compiled during packaging. The full Django dependency stack, TensorFlow/YAMNet inference, Flutter analyzer, Android build and physical-device workflows must still be tested on the developer's machine. No claim of a completed end-to-end device test is made.
 
-## Machine Learning Model
+Sound classifications and possible alarm/siren/glass-break prompts are probabilistic model outputs. SoundSense is not a certified emergency-warning, medical, security or life-safety system. Never rely on it instead of certified alarms or emergency services.
 
-SoundSense-AI uses **YAMNet**, a pretrained audio event classification model, to recognise different sound categories from audio input.
 
-The model helps identify sound events and provides prediction results with confidence scores.
 
-## Future Enhancements
 
-- Real-time sound detection.
-- Improved sound classification accuracy.
-- More detailed audio analytics.
-- Additional language support.
-- Enhanced AI-powered audio insights.
-- Improved mobile application experience.
-**SoundSense-AI – Making Sound Intelligence Smarter.**
+backend:
+cd backend\finalproject\soundpro
+venv\Scripts\activate
+python manage.py runserver
+
+
+frontend:
+cd frontend\soundsenseflutter
+
+flutter run -d web-server --web-port 5000

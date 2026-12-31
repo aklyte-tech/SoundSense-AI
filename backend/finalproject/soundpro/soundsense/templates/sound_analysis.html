@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoundSense | Sound Analysis</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #070a1c;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 35px;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .topbar p {
+            color: #969bb2;
+            font-size: 14px;
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(13,18,48,0.92);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* AUDIO UPLOAD */
+        .upload-area {
+            border: 2px dashed rgba(167,45,223,0.45);
+            border-radius: 16px;
+            padding: 45px 20px;
+            text-align: center;
+            background: rgba(167,45,223,0.04);
+            transition: 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #a72ddf;
+            background: rgba(167,45,223,0.08);
+        }
+
+        .upload-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, #a72ddf, #5548e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .upload-area h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: #969bb2;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .choose-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #a72ddf, #5548e8);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .choose-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(167,45,223,0.35);
+        }
+
+        #fileName {
+            margin-top: 15px;
+            color: #c43ae8;
+            font-size: 14px;
+        }
+
+        /* ANALYZE BUTTON */
+        .analyze-btn {
+            margin-top: 20px;
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #a72ddf, #5548e8);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(167,45,223,0.35);
+        }
+
+        /* AUDIO PLAYER */
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* ANALYSIS RESULTS */
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .result-box {
+            background: #090d24;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .result-label {
+            color: #969bb2;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .result-value {
+            font-size: 21px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .confidence {
+            color: #c43ae8;
+        }
+
+        /* PREDICTION TABLE */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            color: #969bb2;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: rgba(167,45,223,0.05);
+        }
+
+        .sound-name {
+            font-weight: 600;
+        }
+
+        /* CONFIDENCE BAR */
+        .confidence-bar {
+            width: 130px;
+            height: 7px;
+            background: #171c3b;
+            border-radius: 10px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .confidence-fill {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #a72ddf, #5548e8);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        .confidence-text {
+            color: #c43ae8;
+            font-weight: 600;
+        }
+
+        /* DJANGO MESSAGES */
+        .message {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: rgba(255,165,0,0.10);
+            border: 1px solid rgba(255,165,0,0.25);
+            color: #ffb84d;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 900px) {
+
+            .main {
+                padding: 25px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .main {
+                padding: 18px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .topbar h1 {
+                font-size: 25px;
+            }
+
+            .upload-area {
+                padding: 35px 15px;
+            }
+
+            .confidence-bar {
+                width: 75px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- PAGE HEADER -->
+
+        <div class="topbar">
+
+            <h1>Sound Analysis</h1>
+
+            <p>
+                Upload an audio file and let SoundSense identify the sounds inside it.
+            </p>
+
+        </div>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- AUDIO UPLOAD SECTION -->
+
+        <div class="card">
+
+            <div class="card-title">
+                Analyze New Sound
+            </div>
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  action="{% url 'sound_analysis' %}">
+
+                {% csrf_token %}
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">
+                        🎧
+                    </div>
+
+                    <h2>
+                        Upload an Audio File
+                    </h2>
+
+                    <p>
+                        Supported audio files: WAV, MP3, OGG, FLAC, M4A
+                    </p>
+
+                    <label for="audio_file" class="choose-btn">
+                        Choose Audio File
+                    </label>
+
+                    <input
+                        type="file"
+                        id="audio_file"
+                        name="audio_file"
+                        class="file-input"
+                        accept="audio/*"
+                        required
+                    >
+
+                    <div id="fileName">
+                        No file selected
+                    </div>
+
+                </div>
+
+                <button type="submit" class="analyze-btn">
+                    🔍 Analyze Sound
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ANALYSIS RESULTS -->
+
+        {% if analysis %}
+
+            <!-- UPLOADED AUDIO -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Uploaded Audio
+                </div>
+
+                <p style="color:#969bb2; margin-bottom:10px;">
+                    {{ analysis.audio_file.name }}
+                </p>
+
+                <audio controls>
+                    <source src="{{ analysis.audio_file.url }}">
+                    Your browser does not support audio playback.
+                </audio>
+
+            </div>
+
+
+            {% if analysis.predictions %}
+
+                <!-- ANALYSIS SUMMARY -->
+
+                <div class="card">
+
+                    <div class="card-title">
+                        Analysis Summary
+                    </div>
+
+                    {% with first_prediction=analysis.predictions.0 %}
+
+                        <div class="result-grid">
+
+                            <!-- DETECTED SOUND -->
+
+                            <div class="result-box">
+
+                                <div class="result-label">
+                                    Detected Sound
+                                </div>
+
+                                <div class="result-value">
+                                    {{ first_prediction.sound }}
+                                </div>
+
+                            </div>
+
+
+                            <!-- CONFIDENCE -->
+
+                            <div class="result-box">
+
+                                <div class="result-label">
+                                    Confidence
+                                </div>
+
+                                <div class="result-value confidence">
+                                    {{ first_prediction.confidence }}%
+                                </div>
+
+                            </div>
+
+
+                            <!-- DURATION -->
+
+                            <div class="result-box">
+
+                                <div class="result-label">
+                                    Duration
+                                </div>
+
+                                <div class="result-value">
+
+                                    {% if analysis.duration %}
+                                        {{ analysis.duration|floatformat:2 }} sec
+                                    {% else %}
+                                        —
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endwith %}
+
+
+                    <!-- AUDIO INFORMATION -->
+
+                    <div style="margin-top:10px; color:#969bb2; font-size:14px;">
+
+                        Sample Rate:
+
+                        <span style="color:white;">
+                            {{ analysis.sample_rate }} Hz
+                        </span>
+
+                        &nbsp;&nbsp; | &nbsp;&nbsp;
+
+                        Uploaded:
+
+                        <span style="color:white;">
+                            {{ analysis.uploaded_at|date:"d M Y, h:i A" }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SOUND PREDICTIONS -->
+
+                <div class="card">
+
+                    <div class="card-title">
+                        Sound Predictions
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>#</th>
+                                    <th>Sound</th>
+                                    <th>Confidence</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for prediction in analysis.predictions %}
+
+                                    <tr>
+
+                                        <td>
+                                            {{ forloop.counter }}
+                                        </td>
+
+                                        <td class="sound-name">
+                                            {{ prediction.sound }}
+                                        </td>
+
+                                        <td>
+
+                                            <span class="confidence-bar">
+
+                                                <span
+                                                    class="confidence-fill"
+                                                    data-confidence="{{ prediction.confidence }}">
+                                                </span>
+
+                                            </span>
+
+                                            <span class="confidence-text">
+                                                {{ prediction.confidence }}%
+                                            </span>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Display selected audio file name
+
+        const audioInput = document.getElementById("audio_file");
+        const fileName = document.getElementById("fileName");
+
+        if (audioInput && fileName) {
+
+            audioInput.addEventListener("change", function () {
+
+                if (this.files.length > 0) {
+
+                    fileName.textContent =
+                        "Selected: " + this.files[0].name;
+
+                } else {
+
+                    fileName.textContent =
+                        "No file selected";
+
+                }
+
+            });
+
+        }
+
+
+        // Display confidence percentage bars
+
+        document.querySelectorAll(".confidence-fill").forEach(function(bar) {
+
+            const confidence = parseFloat(bar.dataset.confidence) || 0;
+
+            const safeConfidence = Math.max(0, Math.min(100, confidence));
+
+            bar.style.width = safeConfidence + "%";
+
+        });
+
+    </script>
+
+</body>
+</html>

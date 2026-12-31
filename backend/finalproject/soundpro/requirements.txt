@@ -1,0 +1,18 @@
+# SoundSense Django backend dependencies
+Django>=5.2,<6.1
+django-cors-headers>=4.7
+pandas>=2.2
+numpy>=1.26
+tensorflow>=2.15
+tensorflow-hub>=0.16
+librosa>=0.10
+groq>=0.13
+gTTS>=2.5
+pyttsx3>=2.98
+av>=14
+scipy>=1.13
+sounddevice>=0.5
+speechbrain>=1.0
+playsound3>=3.2
+
+reportlab>=4.2,<5

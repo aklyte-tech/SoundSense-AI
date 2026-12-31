@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | SoundSense AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(167, 45, 223, 0.14),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(85, 72, 232, 0.14),
+                    transparent 32%
+                ),
+                #070a1c;
+
+            color: #f8f7ff;
+            min-height: 100vh;
+        }
+
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 245px;
+            height: 100vh;
+
+            padding: 30px 20px;
+
+            background: rgba(9, 13, 36, 0.95);
+
+            border-right: 1px solid #272d50;
+
+            backdrop-filter: blur(20px);
+
+            z-index: 10;
+        }
+
+
+        /* ================= LOGO ================= */
+
+        .logo {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 0 8px;
+
+            margin-bottom: 45px;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #a72ddf,
+                    #5548e8
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    167,
+                    45,
+                    223,
+                    0.32
+                );
+        }
+
+        .logo-wave {
+            width: 29px;
+            height: 29px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+
+            letter-spacing: -0.5px;
+
+            color: #f8f7ff;
+        }
+
+        .logo-text span {
+            color: #a72ddf;
+        }
+
+
+        /* ================= NAVIGATION ================= */
+
+        .nav-title {
+            font-size: 10px;
+
+            color: #656985;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            margin:
+                0 10px 12px;
+        }
+
+        .nav {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .nav a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding:
+                12px 13px;
+
+            border-radius: 11px;
+
+            color: #aeb1c8;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.25s ease;
+        }
+
+        .nav a:hover {
+            background:
+                rgba(
+                    167,
+                    45,
+                    223,
+                    0.10
+                );
+
+            color: #ffffff;
+        }
+
+        .nav a.active {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(
+                        167,
+                        45,
+                        223,
+                        0.18
+                    ),
+                    rgba(
+                        85,
+                        72,
+                        232,
+                        0.15
+                    )
+                );
+
+            color: #ffffff;
+
+            border:
+                1px solid
+                rgba(
+                    167,
+                    45,
+                    223,
+                    0.18
+                );
+        }
+
+        .nav-icon {
+            width: 20px;
+
+            text-align: center;
+
+            font-size: 16px;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 245px;
+
+            min-height: 100vh;
+
+            padding:
+                45px 55px;
+        }
+
+
+        /* ================= BACK ================= */
+
+        .back-link {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #9296b5;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: #c43ae8;
+        }
+
+
+        /* ================= PAGE TITLE ================= */
+
+        .page-title {
+            font-size: 34px;
+
+            font-weight: 700;
+
+            letter-spacing: -1px;
+
+            margin-bottom: 8px;
+
+            color: #f8f7ff;
+        }
+
+        .page-title .highlight {
+            color: #c43ae8;
+        }
+
+        .page-subtitle {
+            color: #888da9;
+
+            font-size: 14px;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* ================= CARD ================= */
+
+        .profile-card {
+            max-width: 900px;
+
+            background:
+                rgba(
+                    13,
+                    18,
+                    48,
+                    0.78
+                );
+
+            border:
+                1px solid #272d50;
+
+            border-radius: 22px;
+
+            padding: 38px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0, 0, 0, 0.28);
+
+            backdrop-filter: blur(18px);
+        }
+
+
+        /* ================= CARD HEADING ================= */
+
+        .card-heading {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 30px;
+
+            padding-bottom: 22px;
+
+            border-bottom:
+                1px solid #272d50;
+        }
+
+        .heading-icon {
+            width: 45px;
+            height: 45px;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(
+                        167,
+                        45,
+                        223,
+                        0.22
+                    ),
+                    rgba(
+                        85,
+                        72,
+                        232,
+                        0.20
+                    )
+                );
+
+            border:
+                1px solid
+                rgba(
+                    167,
+                    45,
+                    223,
+                    0.20
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #c43ae8;
+
+            font-size: 19px;
+        }
+
+        .heading-text h2 {
+            font-size: 18px;
+
+            margin-bottom: 5px;
+        }
+
+        .heading-text p {
+            color: #777c9a;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= FORM ================= */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 23px 24px;
+        }
+
+        .form-group {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column:
+                1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+
+            color: #c4c6d8;
+
+            margin-bottom: 9px;
+
+            font-weight: 500;
+        }
+
+        input,
+        select {
+            width: 100%;
+
+            height: 49px;
+
+            padding:
+                0 15px;
+
+            border-radius: 11px;
+
+            border:
+                1px solid #303657;
+
+            outline: none;
+
+            background:
+                rgba(
+                    7,
+                    10,
+                    28,
+                    0.72
+                );
+
+            color: #f8f7ff;
+
+            font-size: 14px;
+
+            transition: 0.25s ease;
+        }
+
+        input::placeholder {
+            color: #5f6481;
+        }
+
+        input:focus,
+        select:focus {
+            border-color:
+                #a72ddf;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    167,
+                    45,
+                    223,
+                    0.10
+                );
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #0d1230;
+
+            color: #ffffff;
+        }
+
+
+        /* ================= PASSWORD ================= */
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            right: 14px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            background: none;
+
+            border: none;
+
+            color: #777c99;
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+        .password-toggle:hover {
+            color: #c43ae8;
+        }
+
+
+        /* ================= PASSWORD REQUIREMENTS ================= */
+
+        .password-requirements {
+            margin-top: 10px;
+
+            padding: 12px 14px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(
+                    167,
+                    45,
+                    223,
+                    0.05
+                );
+
+            border:
+                1px solid
+                rgba(
+                    167,
+                    45,
+                    223,
+                    0.10
+                );
+        }
+
+        .password-requirements-title {
+            font-size: 11px;
+
+            color: #aaaec5;
+
+            margin-bottom: 8px;
+        }
+
+        .requirement {
+            font-size: 11px;
+
+            color: #666b88;
+
+            margin: 4px 0;
+        }
+
+        .requirement.valid {
+            color: #8bd8b0;
+        }
+
+        .requirement.invalid {
+            color: #ff7d96;
+        }
+
+
+        /* ================= ERROR ================= */
+
+        .error-message {
+            display: none;
+
+            margin-top: 7px;
+
+            color: #ff6b88;
+
+            font-size: 11px;
+        }
+
+        .input-error {
+            border-color:
+                #ff5575 !important;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    255,
+                    85,
+                    117,
+                    0.08
+                ) !important;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .actions {
+            display: flex;
+
+            justify-content: flex-end;
+
+            margin-top: 35px;
+
+            padding-top: 25px;
+
+            border-top:
+                1px solid #272d50;
+        }
+
+        .btn-update {
+            height: 47px;
+
+            padding:
+                0 27px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            color: #ffffff;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #a72ddf,
+                    #5548e8
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(
+                    112,
+                    48,
+                    220,
+                    0.25
+                );
+
+            transition: 0.25s ease;
+        }
+
+        .btn-update:hover {
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 14px 30px
+                rgba(
+                    112,
+                    48,
+                    220,
+                    0.35
+                );
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+
+                padding:
+                    35px 30px;
+            }
+
+            .form-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                border-right: none;
+
+                border-bottom:
+                    1px solid #272d50;
+            }
+
+            .nav {
+                flex-direction: row;
+
+                flex-wrap: wrap;
+            }
+
+            .main {
+                margin-left: 0;
+
+                padding:
+                    30px 18px;
+            }
+
+            .profile-card {
+                padding:
+                    25px 20px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .actions {
+                justify-content:
+                    stretch;
+            }
+
+            .btn-update {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <svg
+                    viewBox="0 0 48 48"
+                    class="logo-wave"
+                >
+
+                    <path
+                        d="M7 24h7l3-9 5 18 5-18 3 9h11"
+                        fill="none"
+                        stroke="white"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <div class="logo-text">
+                Sound<span>Sense</span>
+            </div>
+
+        </div>
+
+
+        <div class="nav-title">
+            Menu
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="{% url 'dashboard' %}">
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="{% url 'profile' %}"
+                class="active"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Profile
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <a
+            href="{% url 'profile' %}"
+            class="back-link"
+        >
+            ← Back to Profile
+        </a>
+
+
+        <h1 class="page-title">
+
+            Edit
+            <span class="highlight">
+                Profile
+            </span>
+
+        </h1>
+
+
+        <p class="page-subtitle">
+
+            Update your personal information
+            and account details.
+
+        </p>
+
+
+
+        <div class="profile-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    ✦
+                </div>
+
+
+                <div class="heading-text">
+
+                    <h2>
+                        Personal Information
+                    </h2>
+
+                    <p>
+                        Make changes to your
+                        profile information below.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FORM -->
+
+            <form
+                method="POST"
+                id="editProfileForm"
+                novalidate
+            >
+
+                {% csrf_token %}
+
+
+                <div class="form-grid">
+
+
+                    <!-- ================= NAME ================= -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ user.name }}"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- ================= EMAIL ================= -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ user.email }}"
+                            required
+                        >
+
+                        <div
+                            class="error-message"
+                            id="email-error"
+                        ></div>
+
+                    </div>
+
+
+
+                    <!-- ================= DOB ================= -->
+
+                    <div class="form-group">
+
+                        <label for="dob">
+                            Date of Birth
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dob"
+                            name="dob"
+                            value="{{ user.dob|date:'Y-m-d' }}"
+                            required
+                        >
+
+                        <div
+                            class="error-message"
+                            id="dob-error"
+                        ></div>
+
+                    </div>
+
+
+
+                    <!-- ================= GENDER ================= -->
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select
+                            id="gender"
+                            name="gender"
+                            required
+                        >
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+
+                            <option
+                                value="Male"
+                                {% if user.gender == "Male" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Male
+                            </option>
+
+
+                            <option
+                                value="Female"
+                                {% if user.gender == "Female" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Female
+                            </option>
+
+
+                            <option
+                                value="Other"
+                                {% if user.gender == "Other" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ================= PASSWORD ================= -->
+
+                    <div class="form-group full">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                value="{{ user.password }}"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="
+                                    togglePassword(
+                                        'password',
+                                        'passwordToggle'
+                                    )
+                                "
+                            >
+
+                                <span id="passwordToggle">
+                                    SHOW
+                                </span>
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- PASSWORD REQUIREMENTS -->
+
+                        <div class="password-requirements">
+
+                            <div class="password-requirements-title">
+                                Password must contain:
+                            </div>
+
+
+                            <div
+                                class="requirement"
+                                id="req-length"
+                            >
+                                • At least 8 characters
+                            </div>
+
+
+                            <div
+                                class="requirement"
+                                id="req-upper"
+                            >
+                                • At least one uppercase letter
+                            </div>
+
+
+                            <div
+                                class="requirement"
+                                id="req-lower"
+                            >
+                                • At least one lowercase letter
+                            </div>
+
+
+                            <div
+                                class="requirement"
+                                id="req-number"
+                            >
+                                • At least one number
+                            </div>
+
+
+                            <div
+                                class="requirement"
+                                id="req-special"
+                            >
+                                • At least one special character
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="error-message"
+                            id="password-error"
+                        ></div>
+
+                    </div>
+
+
+
+                    <!-- ================= CONFIRM PASSWORD ================= -->
+
+                    <div class="form-group full">
+
+                        <label for="confirm_password">
+                            Confirm Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                value="{{ user.password }}"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="
+                                    togglePassword(
+                                        'confirm_password',
+                                        'confirmToggle'
+                                    )
+                                "
+                            >
+
+                                <span id="confirmToggle">
+                                    SHOW
+                                </span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            class="error-message"
+                            id="confirm-password-error"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= BUTTON ================= -->
+
+                <div class="actions">
+
+                    <button
+                        type="submit"
+                        class="btn-update"
+                    >
+                        Update Profile
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        /* =========================================
+           SHOW / HIDE PASSWORD
+        ========================================= */
+
+        function togglePassword(
+            inputId,
+            buttonId
+        ) {
+
+            const input =
+                document.getElementById(
+                    inputId
+                );
+
+            const button =
+                document.getElementById(
+                    buttonId
+                );
+
+
+            if (
+                input.type === "password"
+            ) {
+
+                input.type = "text";
+
+                button.textContent =
+                    "HIDE";
+
+            }
+
+            else {
+
+                input.type =
+                    "password";
+
+                button.textContent =
+                    "SHOW";
+            }
+        }
+
+
+
+        /* =========================================
+           SHOW ERROR
+        ========================================= */
+
+        function showError(
+            input,
+            errorId,
+            message
+        ) {
+
+            const error =
+                document.getElementById(
+                    errorId
+                );
+
+
+            input.classList.add(
+                "input-error"
+            );
+
+
+            error.textContent =
+                message;
+
+
+            error.style.display =
+                "block";
+        }
+
+
+
+        /* =========================================
+           CLEAR ERROR
+        ========================================= */
+
+        function clearError(
+            input,
+            errorId
+        ) {
+
+            const error =
+                document.getElementById(
+                    errorId
+                );
+
+
+            input.classList.remove(
+                "input-error"
+            );
+
+
+            error.textContent =
+                "";
+
+
+            error.style.display =
+                "none";
+        }
+
+
+
+        /* =========================================
+           PASSWORD REQUIREMENT INDICATORS
+        ========================================= */
+
+        function updatePasswordRequirements() {
+
+            const value =
+                document.getElementById(
+                    "password"
+                ).value;
+
+
+            const length =
+                document.getElementById(
+                    "req-length"
+                );
+
+            const upper =
+                document.getElementById(
+                    "req-upper"
+                );
+
+            const lower =
+                document.getElementById(
+                    "req-lower"
+                );
+
+            const number =
+                document.getElementById(
+                    "req-number"
+                );
+
+            const special =
+                document.getElementById(
+                    "req-special"
+                );
+
+
+            setRequirement(
+                length,
+                value.length >= 8
+            );
+
+
+            setRequirement(
+                upper,
+                /[A-Z]/.test(value)
+            );
+
+
+            setRequirement(
+                lower,
+                /[a-z]/.test(value)
+            );
+
+
+            setRequirement(
+                number,
+                /[0-9]/.test(value)
+            );
+
+
+            setRequirement(
+                special,
+                /[!@#$%^&*(),.?":{}|<>_\-+=;`~[\]\\\/]/.test(value)
+            );
+        }
+
+
+
+        function setRequirement(
+            element,
+            valid
+        ) {
+
+            if (valid) {
+
+                element.classList.add(
+                    "valid"
+                );
+
+                element.classList.remove(
+                    "invalid"
+                );
+
+                element.textContent =
+                    "✓ " +
+                    element.textContent
+                        .replace(
+                            /^[•✓✗]\s*/,
+                            ""
+                        );
+            }
+
+            else {
+
+                element.classList.remove(
+                    "valid"
+                );
+
+                element.classList.add(
+                    "invalid"
+                );
+
+                element.textContent =
+                    "✗ " +
+                    element.textContent
+                        .replace(
+                            /^[•✓✗]\s*/,
+                            ""
+                        );
+            }
+        }
+
+
+
+        /* =========================================
+           PASSWORD VALIDATION
+           SAME RULES AS REGISTER
+        ========================================= */
+
+        function validatePassword() {
+
+            const input =
+                document.getElementById(
+                    "password"
+                );
+
+            const value =
+                input.value;
+
+
+            if (value === "") {
+
+                showError(
+                    input,
+                    "password-error",
+                    "Password is required."
+                );
+
+                return false;
+            }
+
+
+            if (value.length < 8) {
+
+                showError(
+                    input,
+                    "password-error",
+                    "Password must contain at least 8 characters."
+                );
+
+                return false;
+            }
+
+
+            if (!/[A-Z]/.test(value)) {
+
+                showError(
+                    input,
+                    "password-error",
+                    "Password must contain at least one uppercase letter."
+                );
+
+                return false;
+            }
+
+
+            if (!/[a-z]/.test(value)) {
+
+                showError(
+                    input,
+                    "password-error",
+                    "Password must contain at least one lowercase letter."
+                );
+
+                return false;
+            }
+
+
+            if (!/[0-9]/.test(value)) {
+
+                showError(
+                    input,
+                    "password-error",
+                    "Password must contain at least one number."
+                );
+
+                return false;
+            }
+
+
+            if (
+                !/[!@#$%^&*(),.?":{}|<>_\-+=;`~[\]\\\/]/
+                    .test(value)
+            ) {
+
+                showError(
+                    input,
+                    "password-error",
+                    "Password must contain at least one special character."
+                );
+
+                return false;
+            }
+
+
+            clearError(
+                input,
+                "password-error"
+            );
+
+            return true;
+        }
+
+
+
+        /* =========================================
+           CONFIRM PASSWORD VALIDATION
+        ========================================= */
+
+        function validateConfirmPassword() {
+
+            const password =
+                document.getElementById(
+                    "password"
+                );
+
+            const confirmPassword =
+                document.getElementById(
+                    "confirm_password"
+                );
+
+
+            const value =
+                confirmPassword.value;
+
+
+            if (value === "") {
+
+                showError(
+                    confirmPassword,
+                    "confirm-password-error",
+                    "Please confirm your password."
+                );
+
+                return false;
+            }
+
+
+            if (
+                value !== password.value
+            ) {
+
+                showError(
+                    confirmPassword,
+                    "confirm-password-error",
+                    "Passwords do not match."
+                );
+
+                return false;
+            }
+
+
+            clearError(
+                confirmPassword,
+                "confirm-password-error"
+            );
+
+            return true;
+        }
+
+
+
+        /* =========================================
+           LIVE PASSWORD VALIDATION
+        ========================================= */
+
+        document
+            .getElementById("password")
+            .addEventListener(
+                "input",
+                function () {
+
+                    updatePasswordRequirements();
+
+                    if (
+                        this.value !== ""
+                    ) {
+
+                        validatePassword();
+                    }
+
+
+                    const confirm =
+                        document.getElementById(
+                            "confirm_password"
+                        );
+
+                    if (
+                        confirm.value !== ""
+                    ) {
+
+                        validateConfirmPassword();
+                    }
+
+                }
+            );
+
+
+
+        /* =========================================
+           LIVE CONFIRM PASSWORD VALIDATION
+        ========================================= */
+
+        document
+            .getElementById("confirm_password")
+            .addEventListener(
+                "input",
+                function () {
+
+                    if (
+                        this.value !== ""
+                    ) {
+
+                        validateConfirmPassword();
+                    }
+
+                }
+            );
+
+
+
+        /* =========================================
+           FORM SUBMIT
+        ========================================= */
+
+        document
+            .getElementById("editProfileForm")
+            .addEventListener(
+                "submit",
+                function (event) {
+
+
+                    const passwordValid =
+                        validatePassword();
+
+
+                    const confirmValid =
+                        validateConfirmPassword();
+
+
+                    if (
+                        !passwordValid ||
+                        !confirmValid
+                    ) {
+
+                        event.preventDefault();
+
+                        return false;
+                    }
+
+                }
+            );
+
+
+
+        /* =========================================
+           INITIAL PASSWORD REQUIREMENTS
+        ========================================= */
+
+        updatePasswordRequirements();
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundSense | Public Announcements</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #070a1c;
+            --card: #0d1230;
+            --text: #e9eaf2;
+            --muted: #8f96b2;
+            --purple: #a72ddf;
+            --purple-light: #c43ae8;
+            --red: #ff5b6e;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 80% 0%, rgba(167, 45, 223, 0.10), transparent 28%),
+                radial-gradient(circle at 20% 100%, rgba(85, 72, 232, 0.07), transparent 30%),
+                var(--bg);
+        }
+
+        .main {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 38px 30px;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            margin-bottom: 8px;
+            color: #d9a0ef;
+            font-size: 10px;
+            font-weight: 650;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: clamp(26px, 4vw, 32px);
+            letter-spacing: -0.7px;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .summary-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            padding: 18px 21px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(17, 23, 53, 0.95), rgba(13, 18, 48, 0.95));
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .summary-number {
+            margin-top: 5px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .summary-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(167, 45, 223, 0.13);
+            color: var(--purple-light);
+            font-size: 19px;
+        }
+
+        .section-heading {
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 4px;
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .user-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .user-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(17, 21, 47, 0.96), rgba(13, 18, 48, 0.96));
+        }
+
+        .user-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 17px 20px;
+            background: rgba(255, 255, 255, 0.018);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .user-icon {
+            display: grid;
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(167, 45, 223, 0.2);
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(167, 45, 223, 0.22), rgba(85, 72, 232, 0.2));
+            font-size: 17px;
+        }
+
+        .user-label {
+            margin-bottom: 3px;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .user-email {
+            overflow-wrap: anywhere;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .count-badge {
+            flex: 0 0 auto;
+            padding: 7px 10px;
+            border: 1px solid rgba(167, 45, 223, 0.2);
+            border-radius: 20px;
+            background: rgba(167, 45, 223, 0.08);
+            color: #d9a0ef;
+            font-size: 10px;
+        }
+
+        .announcement-list {
+            padding: 0 20px 15px;
+        }
+
+        .announcement-item {
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .announcement-title {
+            margin-bottom: 5px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .created-date {
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .summary-label-card {
+            margin-bottom: 7px;
+            color: var(--purple-light);
+            font-size: 10px;
+            font-weight: 650;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .summary-text {
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.025);
+            color: #d9dced;
+            font-size: 11px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .delete-form {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 11px;
+        }
+
+        .delete-button {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 91, 110, 0.28);
+            border-radius: 8px;
+            background: rgba(255, 91, 110, 0.08);
+            color: var(--red);
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .delete-button:hover {
+            background: rgba(255, 91, 110, 0.16);
+        }
+
+        .empty {
+            padding: 65px 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(13, 18, 48, 0.82);
+            text-align: center;
+        }
+
+        .empty-icon {
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        .empty h2 {
+            margin-bottom: 7px;
+            font-size: 17px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 24px 14px;
+            }
+
+            .user-header {
+                align-items: flex-start;
+            }
+
+            .announcement-list {
+                padding-right: 14px;
+                padding-left: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main">
+        <header class="page-header">
+            <div class="eyebrow">SoundSense Admin</div>
+            <h1>Public Announcement Summaries</h1>
+            <p class="page-description">
+                View users’ public announcement summaries.
+            </p>
+        </header>
+
+        <section class="summary-card" aria-label="Announcement count">
+            <div>
+                <div class="summary-label">Total announcements</div>
+                <div class="summary-number">{{ announcement|length }}</div>
+            </div>
+            <div class="summary-icon" aria-hidden="true">📢</div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Announcements by user</h2>
+                <p>Each user’s announcements are grouped in one card.</p>
+            </div>
+
+            {% if announcement %}
+                {% regroup announcement by user.email as user_groups %}
+
+                <div class="user-list">
+                    {% for group in user_groups %}
+                        <article class="user-card">
+                            <header class="user-header">
+                                <div class="user-info">
+                                    <div class="user-icon" aria-hidden="true">👤</div>
+                                    <div>
+                                        <div class="user-label">User email</div>
+                                        <div class="user-email">
+                                            {{ group.grouper|default:"User email unavailable" }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="count-badge">
+                                    {{ group.list|length }}
+                                    announcement{{ group.list|length|pluralize }}
+                                </div>
+                            </header>
+
+                            <div class="announcement-list">
+                                {% for item in group.list %}
+                                    <article class="announcement-item">
+                                        <div class="announcement-title">
+                                            Public Announcement #{{ item.id }}
+                                        </div>
+
+                                        <div class="created-date">
+                                            Created {{ item.created_at|date:"d M Y, h:i A" }}
+                                        </div>
+
+                                        <div class="summary-label-card">
+                                            Announcement summary
+                                        </div>
+
+                                        <div class="summary-text">
+                                            {{ item.summary|default:"No summary available." }}
+                                        </div>
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'admin_delete_announcement' item.id %}"
+                                            class="delete-form"
+                                        >
+                                            {% csrf_token %}
+                                            <button type="submit" class="delete-button">
+                                                Delete announcement
+                                            </button>
+                                        </form>
+                                    </article>
+                                {% endfor %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">
+                    <div class="empty-icon" aria-hidden="true">📢</div>
+                    <h2>No announcements yet</h2>
+                    <p>Public announcement summaries will appear here.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll(".delete-form").forEach((form) => {
+            form.addEventListener("submit", (event) => {
+                if (!confirm("Delete this announcement?")) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

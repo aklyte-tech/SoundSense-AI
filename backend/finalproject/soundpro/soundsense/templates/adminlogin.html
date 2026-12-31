@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>SoundSense | Admin Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        :root {
+
+            --bg: #070a1c;
+            --card: #0d1230;
+
+            --purple: #a72ddf;
+            --purple-light: #c43ae8;
+
+            --blue: #5548e8;
+            --blue-light: #6c63f5;
+
+            --white: #ffffff;
+            --text: #e9eaf2;
+            --muted: #8f96b2;
+
+            --border: rgba(255,255,255,0.08);
+
+            --danger: #ff5b6e;
+
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            color: var(--white);
+
+            background:
+
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(167,45,223,0.15),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(85,72,232,0.12),
+                    transparent 30%
+                ),
+
+                var(--bg);
+
+        }
+
+
+        /* =====================================
+           LOGIN CARD
+        ===================================== */
+
+        .login-card {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            padding: 42px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(17,23,53,0.97),
+                    rgba(13,18,48,0.97)
+                );
+
+            border: 1px solid var(--border);
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.45);
+
+            backdrop-filter: blur(15px);
+
+        }
+
+
+        /* =====================================
+           LOGO
+        ===================================== */
+
+        .brand {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            margin-bottom: 32px;
+
+        }
+
+
+        .logo-box {
+
+            width: 58px;
+
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 17px;
+
+            margin-bottom: 16px;
+
+            font-size: 26px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--blue)
+                );
+
+            box-shadow:
+                0 10px 30px rgba(167,45,223,0.30);
+
+        }
+
+
+        .logo-text {
+
+            font-size: 25px;
+
+            font-weight: 700;
+
+            letter-spacing: -0.5px;
+
+        }
+
+
+        .logo-text span {
+
+            color: var(--purple-light);
+
+        }
+
+
+        .admin-label {
+
+            margin-top: 7px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            letter-spacing: 1.2px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        /* =====================================
+           HEADING
+        ===================================== */
+
+        .heading {
+
+            margin-bottom: 26px;
+
+        }
+
+
+        .heading h1 {
+
+            font-size: 24px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .heading p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================
+           FORM
+        ===================================== */
+
+        .form-group {
+
+            margin-bottom: 19px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #cdd0df;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--muted);
+
+            font-size: 15px;
+
+            pointer-events: none;
+
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            height: 48px;
+
+            padding: 0 14px 0 42px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            color: var(--white);
+
+            background: #090d24;
+
+            font-size: 13px;
+
+            transition: 0.2s ease;
+
+        }
+
+
+        .form-group input::placeholder {
+
+            color: #626a86;
+
+        }
+
+
+        .form-group input:focus {
+
+            border-color:
+                rgba(167,45,223,0.65);
+
+            box-shadow:
+                0 0 0 3px rgba(167,45,223,0.08);
+
+        }
+
+
+        /* =====================================
+           LOGIN BUTTON
+        ===================================== */
+
+        .login-btn {
+
+            width: 100%;
+
+            height: 49px;
+
+            margin-top: 7px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--blue)
+                );
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px rgba(85,72,232,0.22);
+
+            transition: 0.25s ease;
+
+        }
+
+
+        .login-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 30px rgba(85,72,232,0.32);
+
+        }
+
+
+        .login-btn:active {
+
+            transform: translateY(0);
+
+        }
+
+
+        /* =====================================
+           SECURITY NOTE
+        ===================================== */
+
+        .security-note {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            margin-top: 22px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+        }
+
+
+        .security-icon {
+
+            color: #35d07f;
+
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 500px) {
+
+            .login-card {
+
+                padding: 30px 24px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-card">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="logo-box">
+                〽
+            </div>
+
+            <div class="logo-text">
+                Sound<span>Sense</span>
+            </div>
+
+            <div class="admin-label">
+                Administration Portal
+            </div>
+
+        </div>
+
+
+
+        <!-- HEADING -->
+
+        <div class="heading">
+
+            <h1>
+                Admin Sign In
+            </h1>
+
+            <p>
+                Sign in to access the SoundSense
+                administration dashboard.
+            </p>
+
+        </div>
+
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST" action="{% url 'adminlogin' %}">
+    {% csrf_token %}
+
+            {% csrf_token %}
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        ✉
+                    </span>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your admin email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        🔒
+                    </span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LOGIN -->
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                Sign In to Admin Portal
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- SECURITY -->
+
+        <div class="security-note">
+
+            <span class="security-icon">
+                ●
+            </span>
+
+            Secure administrator access
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>
